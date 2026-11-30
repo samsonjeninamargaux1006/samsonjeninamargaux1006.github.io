@@ -406,6 +406,24 @@ footer a{color:var(--gold)}
 @keyframes sweep2{from{background-position:130% 0}to{background-position:-60% 0}}
 .veil.on{animation:veilin .6s ease both}
 @keyframes veilin{from{backdrop-filter:blur(0);opacity:0}to{opacity:1}}
+
+/* inside the window: content appears like a spell being read */
+.modal.bloom .pic.lit img{animation:rise .9s .25s cubic-bezier(.2,.9,.25,1.1) both}
+@keyframes rise{from{opacity:0;transform:translateX(-50%) translateY(40px) scale(.9);filter:brightness(1.6) blur(4px)}to{opacity:1;transform:translateX(-50%) translateY(-10px) scale(1);filter:none}}
+.modal.bloom .pic.lit .back{animation:glowin 1.4s .3s ease-out both}
+@keyframes glowin{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+.modal.bloom .pic.lit::before{animation:collage 1.2s .1s ease-out both}
+@keyframes collage{from{opacity:0;transform:scale(1.15);filter:blur(6px)}to{opacity:.8;transform:none;filter:none}}
+.modal.bloom .mbody>*{animation:inkin .6s cubic-bezier(.2,.8,.3,1) both}
+.modal.bloom .mbody>*:nth-child(1){animation-delay:.3s}.modal.bloom .mbody>*:nth-child(2){animation-delay:.38s}.modal.bloom .mbody>*:nth-child(3){animation-delay:.46s}
+.modal.bloom .mbody>*:nth-child(4){animation-delay:.54s}.modal.bloom .mbody>*:nth-child(5){animation-delay:.62s}.modal.bloom .mbody>*:nth-child(6){animation-delay:.7s}
+.modal.bloom .mbody>*:nth-child(7){animation-delay:.78s}.modal.bloom .mbody>*:nth-child(n+8){animation-delay:.86s}
+@keyframes inkin{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.modal.bloom .abar{animation:grow .9s cubic-bezier(.2,.8,.3,1) both}
+.modal.bloom .acc:nth-child(n){animation:none}
+@keyframes grow{from{clip-path:inset(0 100% 0 0 round 8px)}to{clip-path:inset(0 0 0 0 round 8px)}}
+.modal.bloom .ww i{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:inherit}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 /* live chat bubble: Messenger + Viber */
 .chatw{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .chatb{display:flex;align-items:center;gap:10px;padding:13px 20px 13px 16px;border:0;border-radius:999px;background:linear-gradient(180deg,#ecd49f,var(--fill));color:#2e2015;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(120,84,40,.3);transition:transform .25s,box-shadow .25s}
@@ -792,7 +810,8 @@ function magicOpen(){if(RM)return;const r=lastPick,vw=innerWidth,vh=innerHeight;
   const cx=r?r.left+r.width/2:vw/2,cy=r?r.top+r.height/2:vh/2;
   modal.style.setProperty('--ox',(cx-vw/2)+'px');modal.style.setProperty('--oy',(cy-vh/2)+'px');
   modal.classList.remove('bloom');void modal.offsetWidth;modal.classList.add('bloom');
-  setTimeout(()=>modal.classList.remove('bloom'),1400);
+  modal.querySelectorAll('.abar').forEach((b,i)=>b.style.animationDelay=(0.9+i*0.07)+'s');modal.querySelectorAll('.ww i').forEach((b,i)=>b.style.animationDelay=(0.75+i*0.05)+'s');
+  setTimeout(()=>{modal.classList.remove('bloom');modal.querySelectorAll('.abar,.ww i').forEach(b=>b.style.animationDelay='')},2600);
   // sparkle burst on a full-screen canvas
   const cv=document.createElement('canvas');cv.className='burst';document.body.appendChild(cv);const d=Math.min(devicePixelRatio||1,2);cv.width=vw*d;cv.height=vh*d;const g=cv.getContext('2d');g.scale(d,d);
   const parts=[];for(let i=0;i<130;i++){const a=Math.random()*6.283,sp=3+Math.random()*9;parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.2,r:.8+Math.random()*2.6,life:1,dec:.012+Math.random()*.018,star:Math.random()<.25,c:Math.random()<.6?'226,160,52':(Math.random()<.5?'255,206,110':'255,244,214')})}
