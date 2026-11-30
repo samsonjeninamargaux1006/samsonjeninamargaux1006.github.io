@@ -876,11 +876,11 @@ document.getElementById('timebar').addEventListener('click',e=>{const b=e.target
  function build(){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0;
    const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);const nb=noiseBuf(ctx);
    const loop=(f)=>{const s=ctx.createBufferSource();s.buffer=nb;s.loop=true;s.start(0,Math.random()*3);return s};
-   // wind: low-passed noise with slow gusts
-   {const s=loop(),lp=ctx.createBiquadFilter(),g=ctx.createGain();lp.type='lowpass';lp.frequency.value=320;lp.Q.value=.4;g.gain.value=.07;
-    const l1=ctx.createOscillator(),l1g=ctx.createGain();l1.frequency.value=.045;l1g.gain.value=.03;l1.connect(l1g);l1g.connect(g.gain);
-    const l2=ctx.createOscillator(),l2g=ctx.createGain();l2.frequency.value=.06;l2g.gain.value=90;l2.connect(l2g);l2g.connect(lp.frequency);
-    s.connect(lp);lp.connect(g);g.connect(master);l1.start();l2.start()}
+   // calm breeze: airy band of noise, low rumble removed, very soft slow swell
+   {const s=loop(),hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter(),g=ctx.createGain();
+    hp.type='highpass';hp.frequency.value=220;hp.Q.value=.5;lp.type='lowpass';lp.frequency.value=1100;lp.Q.value=.3;g.gain.value=.022;
+    const l1=ctx.createOscillator(),l1g=ctx.createGain();l1.frequency.value=.03;l1g.gain.value=.008;l1.connect(l1g);l1g.connect(g.gain);
+    s.connect(hp);hp.connect(lp);lp.connect(g);g.connect(master);l1.start()}
    // distant stream: band-passed noise, steady and soft
    {const s=loop(),bp=ctx.createBiquadFilter(),g=ctx.createGain();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.6;g.gain.value=.035;s.connect(bp);bp.connect(g);g.connect(master)}
    // leaves: short high-passed noise rustles timed with gusts
