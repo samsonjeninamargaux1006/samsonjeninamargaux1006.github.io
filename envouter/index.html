@@ -345,6 +345,14 @@ footer a{color:#e2c482}
 .thint{flex-basis:100%;font-size:14px;color:var(--mute);font-style:italic}
 .tbadge{margin-left:8px;padding:1px 9px;border-radius:999px;font-size:13px;white-space:nowrap}
 .t-day{background:#fbefcf;color:#8a5a0c}.t-night{background:#e3e2f1;color:#3d3f78}.t-both{background:#efe6f3;color:#5d4370}
+
+.when{margin:12px 0 2px;padding:12px 14px;border-radius:14px;background:var(--moss)}
+.when h4{margin:0 0 2px;font:400 18px Marcellus,serif}.when h4 b{font-weight:400;color:var(--gold)}
+.when p{margin:0 0 8px;font-size:15px;color:var(--mute)}
+.ww{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0;font-size:14px}
+.ww span{min-width:86px;color:var(--mute)}
+.ww i{font-style:normal;padding:2px 10px;border-radius:999px}
+.wd i{background:#fbefcf;color:#8a5a0c}.wn i{background:#e3e2f1;color:#3d3f78}
 /* live chat bubble: Messenger + Viber */
 .chatw{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .chatb{display:flex;align-items:center;gap:10px;padding:13px 20px 13px 16px;border:0;border-radius:999px;background:linear-gradient(180deg,#ecd49f,var(--fill));color:#2e2015;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(120,84,40,.3);transition:transform .25s,box-shadow .25s}
@@ -419,7 +427,7 @@ footer a{color:#e2c482}
     <input class="search" id="q" type="search" placeholder="Search by perfume name — Aventus, Santal 33, La Belle…" aria-label="Search perfumes by name">
     <select id="sort" aria-label="Sort"><option value="grove">By grove</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select>
   </div>
-  <div class="timebar" id="timebar" role="group" aria-label="Best time to wear"><span class="tlab">Best worn</span><button class="tchip" data-t="All" aria-pressed="true">Any time</button><button class="tchip" data-t="day" aria-pressed="false"><b aria-hidden="true">☀</b> Day</button><button class="tchip" data-t="night" aria-pressed="false"><b aria-hidden="true">☾</b> Night</button><small class="thint">Day: fresh, citrus, green and aquatic scents for warm, bright hours. Night: amber, vanilla, oud, leather and spice for evenings and cooler air. Versatile scents appear in both.</small></div>
+  <div class="timebar" id="timebar" role="group" aria-label="Best time to wear"><span class="tlab">Best worn</span><button class="tchip" data-t="All" aria-pressed="true">Any time</button><button class="tchip" data-t="day" aria-pressed="false"><b aria-hidden="true">☀</b> Day</button><button class="tchip" data-t="night" aria-pressed="false"><b aria-hidden="true">☾</b> Night</button><small class="thint">Day scents lean on citrus, sea notes, greens, herbs, tea and light florals. Night scents lean on amber, resins, oud, vanilla, tonka, tobacco, leather, rum and warm spices. Musk, iris, rose and soft woods suit both, so balanced perfumes appear under Day and Night.</small></div>
   <div class="chips" id="chips"></div>
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
@@ -570,7 +578,7 @@ function itemOf(k){k=String(k);if(k.startsWith('tote:')){const[,t,v]=k.split(':'
   const p=P[k];return{name:p.name,sub:`${p.col} · 50 ml`,price:PRICE,img:'bottle.png'}}
 const MOOD={Fresh:'#b9e29a',Aquatic:'#7fc8d8',Green:'#8fc77a',Floral:'#e7a3c0',Fruity:'#f0a868',Spicy:'#e0704f',Woody:'#b88a5a',Leather:'#a06e4c',Amber:'#e6b25a',Gourmand:'#d49a6a',Oud:'#a46fb0',Musky:'#d9cfe6',Powdery:'#c9b6e0'};
 const GROVE={Homme:'The Oak Grove',Femme:'The Rose Glade',Tous:'The Moonlit Clearing'};
-const P=window.PERFUMES.map((p,i)=>({id:i,col:p[0],name:p[1],mood:p[2],notes:p[3],desc:p[4],acc:p[5]||[p[2]],frag:p[6]||[],time:p[7]||'both'}));
+const P=window.PERFUMES.map((p,i)=>({id:i,col:p[0],name:p[1],mood:p[2],notes:p[3],desc:p[4],acc:p[5]||[p[2]],frag:p[6]||[],time:p[7]||'both',dnotes:p[8]||[],nnotes:p[9]||[]}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 let st={col:'All',mood:'All',q:'',sort:'grove',time:'All'};
@@ -729,6 +737,10 @@ const ACOL={'citrus':'#e8df3c','fresh':'#a6e0d8','ozonic':'#9ed7e8','aquatic':'#
 const CAT={Fresh:['citrus','fresh','ozonic','aldehydic','metallic'],Aquatic:['aquatic','marine','salty','ozonic'],Green:['green','aromatic','herbal','mossy','lavender'],Floral:['floral','white floral','rose','iris','violet','tuberose'],Fruity:['fruity','tropical','cherry','coconut'],Spicy:['warm spicy','fresh spicy','soft spicy','cinnamon'],Woody:['woody','patchouli','smoky','earthy'],Leather:['leather','tobacco'],Amber:['amber','balsamic','honey'],Gourmand:['vanilla','sweet','caramel','chocolate','cacao','coffee','rum','almond','nutty','honey'],Oud:['oud'],Musky:['musky','animalic'],Powdery:['powdery','iris','violet']};
 const STEP=[100,88,78,70,63,57,52,47,43,40,37,34];
 const lum=h=>{const n=parseInt(h.slice(1),16);return(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255};
+
+function whenWear(p){const t={day:['☀','Best worn during the day','Mostly bright, airy notes that feel right in warm weather and daylight.'],night:['☾','Best worn at night','Mostly rich, warm notes that bloom in the evening and in cooler air.'],both:['☀☾','Day or night','A balance of fresh and warm notes, so it moves easily from day to evening.']}[p.time];
+  const row=(lab,arr,cls)=>arr.length?`<div class="ww ${cls}"><span>${lab}</span>${arr.map(x=>`<i>${esc(x)}</i>`).join('')}</div>`:'';
+  return `<div class="when t-${p.time}x"><h4><b>${t[0]}</b> ${t[1]}</h4><p>${t[2]}</p>${row('Day notes',p.dnotes,'wd')}${row('Night notes',p.nnotes,'wn')}</div>`}
 function accBars(p){if(!p.frag.length)return'';const hit=st.mood!=='All'?CAT[st.mood]||[]:[];
   const rank=p.frag.findIndex(a=>hit.includes(a));
   const lead=hit.length?(rank<0?`<p class="accnote">${esc(st.mood)} comes from this perfume's notes rather than its main accords, so it's a subtle touch.</p>`:`<p class="accnote"><b>${esc(st.mood)}</b> is ${rank===0?'the dominant accord':rank<3?'one of the strongest accords':rank<6?'a noticeable accord':'a lighter accord'} in this perfume.</p>`):'';
@@ -742,6 +754,7 @@ function openP(id){const p=P[id];let q=1;
   <h2 id="mName">${esc(p.name)} <em style="font:italic 20px 'EB Garamond';color:var(--mute)">genre</em></h2>
   <p class="spell">${esc(p.desc)}</p>
   <ul class="notes">${p.notes.map((n,i)=>`<li><span>${p.notes.length===1?'Accord':LABEL[i]}</span>${esc(n)}</li>`).join('')}</ul>
+  ${whenWear(p)}
   ${accBars(p)}
   <p class="spec">Extrait de parfum · Natural spray · 50 ml / 1.69 fl oz</p>
   <div class="buy"><span class="price" style="font-size:30px">${peso(PRICE)}</span>
