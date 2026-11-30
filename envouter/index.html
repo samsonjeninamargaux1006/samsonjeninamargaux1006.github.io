@@ -839,7 +839,7 @@ function openP(id){const p=P[id];let q=1;
   <div class="buy"><span class="price" style="font-size:30px">${peso(PRICE)}</span>
   <span class="qty"><button id="qd" aria-label="Less">−</button><output id="qv">1</output><button id="qi" aria-label="More">+</button></span></div>
   <button class="cta" id="madd" style="justify-content:center">Add to basket</button></div>`;
-  veil.classList.add('on');modal.classList.add('on');window.whisperName&&window.whisperName(p.name);
+  veil.classList.add('on');modal.classList.add('on');
   $('#mx').onclick=closeAll;$('#qd').onclick=()=>{q=Math.max(1,q-1);$('#qv').textContent=q};$('#qi').onclick=()=>{q++;$('#qv').textContent=q};
   $('#madd').onclick=()=>{add(id,q,modal.querySelector('.pic img'));closeAll()};$('#mx').focus();
 }
@@ -974,37 +974,7 @@ document.getElementById('timebar').addEventListener('click',e=>{const b=e.target
  document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('button,a,select,label,.chip,.tab,.tchip,[data-open]');if(!el||el.id==='sndb')return;setTimeout(sparkle,0)},true);
  document.addEventListener('change',e=>{if(e.target.matches('select'))sparkle()},true);
  // French-accented murmur of the perfume name when a product opens (only while sounds are on)
- let frVoice=null;const pickVoice=()=>{const vs=speechSynthesis.getVoices().filter(v=>/^fr(-|_|$)/i.test(v.lang));
-   frVoice=vs.find(v=>/fr-FR/i.test(v.lang)&&/female|femme|amélie|amelie|audrey|aurelie|aurélie|marie|julie|denise|hortense|eloise|eloïse|vivienne|celine|céline|léa|lea|google français/i.test(v.name))||vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null};
- if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
- // ethereal layer: a soft breath and a harp-like shimmer that wrap the spoken name
- function goddessAura(dur){if(!ctx)return;const t=ctx.currentTime+.15,out=ctx.createGain();out.gain.value=1;out.connect(ctx.destination);
-   // breath: airy high band of noise that swells and sighs away
-   const b=ctx.createBuffer(1,ctx.sampleRate*(dur+1.5),ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-   const src=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),hp=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=b;
-   bp.type='bandpass';bp.frequency.value=4200;bp.Q.value=.6;hp.type='highpass';hp.frequency.value=1800;
-   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022,t+.5);g.gain.setValueAtTime(.022,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0003,t+dur+1.2);
-   src.connect(bp);bp.connect(hp);hp.connect(g);g.connect(out);src.start(t);src.stop(t+dur+1.4);
-   // shimmer: slow rising harp notes with long soft tails
-   [659.3,880,1046.5,1318.5,1760].forEach((f,i)=>{const s=t+i*.13,o=ctx.createOscillator(),o2=ctx.createOscillator(),gg=ctx.createGain();o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2;
-     gg.gain.setValueAtTime(0,s);gg.gain.linearRampToValueAtTime(.018,s+.02);gg.gain.exponentialRampToValueAtTime(.0002,s+2.4);
-     const g2=ctx.createGain();g2.gain.value=.25;o.connect(gg);o2.connect(g2);g2.connect(gg);gg.connect(out);o.start(s);o2.start(s);o.stop(s+2.5);o2.stop(s+2.5)})}
-
- // how each name is truly said: [lang, text, fallback-if-no-voice-for-lang]
- const F=t=>[['fr',t]],E=t=>[['en',t]],I=(t,f)=>[['it',t,f]];
- const SAY={'Weekend For Men':E('Weekend for Men'),'BLV Pour Homme':[['en','Blue'],['fr','pour homme']],'Extreme':E('Extreme'),'212 VIP':E('Two twelve, V. I. P.'),'Bleu':F('Bleu'),'Happy':E('Happy'),'Aventus':E('Aventus'),'Fahrenheit':E('Fahrenheit'),'Homme 2005':F('Homme, deux mille cinq'),'Sauvage':F('Sauvage'),'Light Blue':E('Light Blue'),'With You Absolutely':E('With You, Absolutely'),'Stronger With You Intensely':E('Stronger With You, Intensely'),'Acqua di Giò':I('Acqua di Giò','Ahkwa dee Jo'),'Le Male Elixir':F('Le Mâle Élixir'),'Ultra Male':E('Ultra Male'),'Black Phantom':E('Black Phantom'),'Éclat Pour Homme':F('Éclat pour homme'),'Imagination':F('Imagination'),'Invictus':E('Invictus'),'One Million':E('One Million'),'Althair':E('Altair'),'Amber':E('Amber'),'Polo Blue':E('Polo Blue'),'Polo Red':E('Polo Red'),'Spicebomb':E('Spicebomb'),'Fabulous':E('Fabulous'),'Ombre Leather 16':[['fr','Ombre'],['en','Leather sixteen']],'Dylan Blue':E('Dylan Blue'),'Eros':E('Eros'),'Myself 2023':E('Myself, twenty twenty-three'),'Y Intense':E('Why, Intense'),'Y':E('Why'),'212 Men NYC':E('Two twelve Men, N. Y. C.'),'Black Code':E('Black Code'),'Gentleman Society':E('Gentleman Society'),'Jazz Club':E('Jazz Club'),'Amyris Homme':F('Amyris Homme'),
- 'Overture':E('Overture'),'Portrait of a Lady':E('Portrait of a Lady'),'Fève Gourmande':F('Fève Gourmande'),'Black Orchid':E('Black Orchid'),'Babycat':E('Baby cat'),'Flowers and Flames':E('Flowers and Flames'),'Sì Passione':I('Sì Passione','See Pahssyonay'),"L'Interdit Rouge":F("L'Interdit Rouge"),'Elixir Charnel Gourmand Coquin':F('Élixir Charnel, Gourmand Coquin'),'Eau des Merveilles Bleue':F('Eau des Merveilles Bleue'),'La Belle':F('La Belle'),'Princess':E('Princess'),"Love Don't Be Shy":E("Love, Don't Be Shy"),
- 'Silver Mountain Water':E('Silver Mountain Water'),'Vanilla Diorama':E('Vanilla Diorama'),'Spiritueuse Double Vanille':F('Spiritueuse Double Vanille'),'Narcotic Delight':E('Narcotic Delight'),"Angels' Share":E("Angels' Share"),'Another 13':E('Another Thirteen'),'Santal 33':E('Santal Thirty-Three'),'Afternoon Swim':E('Afternoon Swim'),'Pacific Chill':E('Pacific Chill'),'Symphony':E('Symphony'),'Hibiscus Mahajád':E('Hibiscus Mahajahd'),'Oud Maracujá':E('Ood Mara-coo-zhah'),'Baccarat Rouge 540':F('Baccarat Rouge, cinq cent quarante'),'Gentle Fluidity Silver':E('Gentle Fluidity, Silver'),'By the Fireplace':E('By the Fireplace'),'Lazy Sunday Morning':E('Lazy Sunday Morning'),'Hacivat':E('Hah-jee-vaht'),'Oajan':F('Oajan'),'God of Fire':E('God of Fire'),'Neroli Portofino':I('Neroli Portofino','Nehroli Portofeeno'),'Oud Wood':E('Ood Wood'),'Tobacco Vanille':[['en','Tobacco'],['fr','Vanille']],'Vanilla Sx':E('Vanilla Sex'),'Erba Pura':I('Erba Pura','Airba Poora'),'Cuir':F('Cuir'),'Noir Exquis':F('Noir Exquis'),'Mojave Ghost':E('Mojave Ghost'),"Bal d'Afrique":F("Bal d'Afrique"),'Acne Studios':E('Ack-nee Studios'),'Oud for Greatness':E('Ood for Greatness'),'Roses on Ice':E('Roses on Ice'),'Matcha Soft Serve':E('Matcha Soft Serve'),'Grand Soir':F('Grand Soir'),'Blonde Amber':E('Blonde Amber'),'Gypsy Water':E('Gypsy Water'),'Eau Capitale':F('Eau Capitale'),'Do Son':F('Do Son'),'Eau des Sens':F('Eau des Sens'),'Fleur de Peau':F('Fleur de Peau'),"L'Eau Papier":F("L'Eau Papier"),'Orphéon':F('Orphéon'),'Philosykos':F('Philosykos'),'You or Someone Like You':E('You, or Someone Like You'),'Side Effect':E('Side Effect'),'Oud Satin Mood':E('Ood Satin Mood'),'Whispers in the Library':E('Whispers in the Library'),'Sailing Day':E('Sailing Day')};
- const SOFT=/female|femme|samantha|karen|moira|tessa|serena|kate|libby|sonia|aria|jenny|zira|hazel|susan|amélie|amelie|audrey|aurelie|aurélie|marie|julie|denise|hortense|eloise|eloïse|vivienne|celine|céline|léa|lea|alice|elsa|isabella|federica|paola|google/i;
- const voiceFor=l=>{const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(l));return vs.find(v=>SOFT.test(v.name)&&!/male\b|thomas|daniel|alex|fred|luca|diego/i.test(v.name))||vs[0]||null};
- window.whisperName=name=>{if(!on||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();
-   const segs=SAY[name]||[['fr',name]];let total=0;
-   const us=segs.map(([l,t,fb],i)=>{let v=voiceFor(l);if(!v&&fb){v=voiceFor('en');t=fb}if(!v)v=frVoice;
-     const u=new SpeechSynthesisUtterance(t+(i==segs.length-1?'…':','));u.lang=v?v.lang:(l=='en'?'en-GB':l=='it'?'it-IT':'fr-FR');if(v)u.voice=v;
-     u.rate=.62;u.pitch=1.18;u.volume=.38;total+=t.length;return u});
-   if(master)master.gain.setTargetAtTime(.18,ctx.currentTime,.25);
-   const last=us[us.length-1];last.onend=last.onerror=()=>{if(on&&master)master.gain.setTargetAtTime(.55,ctx.currentTime,1.2)};
-   goddessAura(.55+total*.075);setTimeout(()=>us.forEach(u=>speechSynthesis.speak(u)),420)}catch(e){}};
+ 
  btn.addEventListener('click',e=>{e.stopPropagation();on?stop(true):start()});
  // browsers only allow sound after a visitor interacts: begin on their first click / tap / key, unless they turned it off before
  const first=e=>{['pointerdown','keydown','touchstart'].forEach(t=>removeEventListener(t,first,true));if(e.target.closest&&e.target.closest('#sndb'))return;if(pref!=='off')start()};
