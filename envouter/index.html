@@ -516,7 +516,7 @@ function itemOf(k){k=String(k);if(k.startsWith('tote:')){const[,t,v]=k.split(':'
   const p=P[k];return{name:p.name,sub:`${p.col} · 50 ml`,price:PRICE,img:'bottle.png'}}
 const MOOD={Fresh:'#b9e29a',Aquatic:'#7fc8d8',Green:'#8fc77a',Floral:'#e7a3c0',Fruity:'#f0a868',Spicy:'#e0704f',Woody:'#b88a5a',Leather:'#a06e4c',Amber:'#e6b25a',Gourmand:'#d49a6a',Oud:'#a46fb0',Musky:'#d9cfe6',Powdery:'#c9b6e0'};
 const GROVE={Homme:'The Oak Grove',Femme:'The Rose Glade',Tous:'The Moonlit Clearing'};
-const P=window.PERFUMES.map((p,i)=>({id:i,col:p[0],name:p[1],mood:p[2],notes:p[3],desc:p[4]}));
+const P=window.PERFUMES.map((p,i)=>({id:i,col:p[0],name:p[1],mood:p[2],notes:p[3],desc:p[4],acc:p[5]||[p[2]]}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 let st={col:'All',mood:'All',q:'',sort:'grove'};
@@ -538,7 +538,7 @@ const card=p=>`<article class="card g-${p.col}" style="--c:${MOOD[p.mood]}">
   <div class="buy"><span class="price">${peso(PRICE)}</span><button class="add" data-add="${p.id}">Add to basket</button></div></div></article>`;
 function render(){
   const q=st.q.trim().toLowerCase(), order={Homme:0,Femme:1,Tous:2};
-  let list=P.filter(p=>(st.col==='All'||p.col===st.col)&&(st.mood==='All'||p.mood===st.mood)&&(!q||p.name.toLowerCase().includes(q)));
+  let list=P.filter(p=>(st.col==='All'||p.col===st.col)&&(st.mood==='All'||p.acc.includes(st.mood))&&(!q||p.name.toLowerCase().includes(q)));
   if(st.sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
   else if(st.sort==='za')list.sort((a,b)=>b.name.localeCompare(a.name));
   else list.sort((a,b)=>order[a.col]-order[b.col]||a.id-b.id);
