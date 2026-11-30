@@ -283,13 +283,31 @@ footer a{color:#e2c482}
 .card:hover .pic.hasbg::before,.pic.hasbg:focus-visible::before,.lit.hasbg::before{opacity:.85;transform:scale(1.07);filter:saturate(1)}
 .card:hover .pic.hasbg::after,.lit.hasbg::after{opacity:.75}
 .modal .pic.hasbg::before,.modal .lit.hasbg::before{background-position:center top;background-size:cover;transform:none;inset:0;opacity:.8}
+
+/* totes */
+.totes{background:linear-gradient(180deg,var(--bg),#f3e8d3)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,380px));gap:28px;margin-top:28px}
+.tcard{--c:#d6b066}
+.tpic{height:400px;background:#efe3cc}
+.tpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;left:0;transform:none!important;filter:none!important;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .35s,filter .9s!important;z-index:1}
+.tpic img.swap{opacity:0}
+.tcard[data-tote=tri] .tpic{background:#f2eee8}
+.tpic img.fit{object-fit:contain}
+.tpic .tglow{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 50% 55%,rgba(255,196,110,.55),rgba(230,150,60,.18) 55%,transparent 80%);mix-blend-mode:soft-light;opacity:0;transform:scale(.8);transition:opacity 1.2s,transform 1.3s cubic-bezier(.22,1,.36,1)}
+.tcard:hover .tpic img{transform:scale(1.05)!important;filter:brightness(1.06) saturate(1.1)!important}
+.tcard:hover .tglow{opacity:1;transform:scale(1)}
+.tcard .tag{z-index:3}
+.tsel{display:flex;align-items:center;gap:10px;margin:12px 0 4px;font-size:15px;color:var(--mute)}
+.tsel select{flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+.tsel.need select{border-color:#d9826b;box-shadow:0 0 0 3px rgba(217,130,107,.18)}
+@media(max-width:760px){.tpic{height:340px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fly{display:none}}
 </style>
 </head>
 <body>
 <header>
   <a href="#top" aria-label="Envoûter home"><img src="logo_gold.png" alt="Envoûter"></a>
-  <nav id="nav"><a href="#shop" data-v="home">Shop</a><a href="#groves" data-v="home">Collections</a><a href="#about" data-v="about">About</a><a href="#faqs" data-v="faqs">FAQs</a><a href="#contact" data-v="contact">Contact us</a></nav>
+  <nav id="nav"><a href="#shop" data-v="home">Shop</a><a href="#groves" data-v="home">Collections</a><a href="#totes" data-v="home">Totes</a><a href="#about" data-v="about">About</a><a href="#faqs" data-v="faqs">FAQs</a><a href="#contact" data-v="contact">Contact us</a></nav>
   <button class="cartbtn" id="openCart" aria-label="Open cart">Cart <b id="cc">0</b></button>
 </header>
 
@@ -345,6 +363,30 @@ footer a{color:#e2c482}
   <div class="chips" id="chips"></div>
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band totes" id="totes"><div class="wrap">
+  <div class="sec-h"><h2>Carry the spell</h2><p>Envoûter canvas totes with two front pockets, made for market runs, beach days and everything in between.</p></div>
+  <div class="tgrid">
+    <article class="card tcard" data-tote="plain">
+      <div class="pic tpic"><span class="tglow"></span><img src="totes/plain-all.jpg" alt="Plain canvas totes in five colours" loading="lazy"><span class="tag">Plain</span></div>
+      <div class="body">
+        <h3>Plain Canvas Tote</h3>
+        <p class="tease">Classic one-colour canvas with a double front pocket. Choose from five earthy shades.</p>
+        <label class="tsel"><span>Colour</span><select aria-label="Colour"><option value="">Choose a colour</option><option>Olive</option><option>Rust</option><option>Khaki</option><option>Mustard</option><option>Navy</option></select></label>
+        <div class="buy"><span class="price">₱290</span><button class="add tadd">Add to basket</button></div>
+      </div>
+    </article>
+    <article class="card tcard" data-tote="tri">
+      <div class="pic tpic"><span class="tglow"></span><img src="totes/tri-both.jpg" alt="Two tricolor Envoûter totes" loading="lazy"><span class="tag">Tricolor</span></div>
+      <div class="body">
+        <h3>Tricolor Tote</h3>
+        <p class="tease">Olive, caramel and sand canvas pieced together, finished with the Envoûter woven label.</p>
+        <label class="tsel"><span>Style</span><select aria-label="Style"><option value="">Choose a style</option><option>Vertical</option><option>Horizontal</option></select></label>
+        <div class="buy"><span class="price">₱375</span><button class="add tadd">Add to basket</button></div>
+      </div>
+    </article>
+  </div>
 </div></section>
 
 <section class="band care" id="ritual"><div class="wrap">
@@ -426,7 +468,7 @@ footer a{color:#e2c482}
 </main>
 
 <footer>
-  <img src="logo_gold.png" alt="Envoûter"><br><nav class="flinks"><a href="#shop">Shop</a><a href="#about">About</a><a href="#faqs">FAQs</a><a href="#contact">Contact us</a><a href="#ritual">Care &amp; ritual</a></nav>
+  <img src="logo_gold.png" alt="Envoûter"><br><nav class="flinks"><a href="#shop">Shop</a><a href="#totes">Totes</a><a href="#about">About</a><a href="#faqs">FAQs</a><a href="#contact">Contact us</a><a href="#ritual">Care &amp; ritual</a></nav>
   Extrait de parfum · Natural spray · Vaporisateur · 50 ml / 1.69 fl oz<br>
   <span style="display:block;font:17px Marcellus,serif;color:#e2c482;letter-spacing:.08em;margin:4px 0 8px">www.envouter.com</span>
   <span style="font-size:14px">Mock storefront for preview — no real orders or payments are taken.</span>
@@ -446,6 +488,9 @@ footer a{color:#e2c482}
 <script>
 {
 const PRICE=849, peso=n=>'₱'+n.toLocaleString('en-PH');
+const TOTES={plain:{name:'Plain Canvas Tote',price:290,thumb:'totes/plain-all.jpg',img:v=>`totes/plain-${v.toLowerCase()}.jpg`},tri:{name:'Tricolor Tote',price:375,thumb:'totes/tri-both.jpg',img:v=>`totes/tri-${v.toLowerCase()}.jpg`}};
+function itemOf(k){k=String(k);if(k.startsWith('tote:')){const[,t,v]=k.split(':'),T=TOTES[t];return{name:T.name,sub:`${v} · canvas tote`,price:T.price,img:T.img(v)}}
+  const p=P[k];return{name:p.name,sub:`${p.col} · 50 ml`,price:PRICE,img:'bottle.png'}}
 const MOOD={Fresh:'#b9e29a',Aquatic:'#7fc8d8',Green:'#8fc77a',Floral:'#e7a3c0',Fruity:'#f0a868',Spicy:'#e0704f',Woody:'#b88a5a',Leather:'#a06e4c',Amber:'#e6b25a',Gourmand:'#d49a6a',Oud:'#a46fb0',Musky:'#d9cfe6',Powdery:'#c9b6e0'};
 const GROVE={Homme:'The Oak Grove',Femme:'The Rose Glade',Tous:'The Moonlit Clearing'};
 const P=window.PERFUMES.map((p,i)=>({id:i,col:p[0],name:p[1],mood:p[2],notes:p[3],desc:p[4]}));
@@ -496,12 +541,12 @@ function flyFrom(img){if(RM||!img)return;const a=img.getBoundingClientRect(),cb=
   let t0=performance.now();const iv=setInterval(()=>{const r=f.getBoundingClientRect();const s=document.createElement('span');s.className='trail';s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';document.body.appendChild(s);
     s.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:`translate(${Math.random()*30-15}px,${Math.random()*30}px) scale(.2)`}],{duration:700}).onfinish=()=>s.remove();if(performance.now()-t0>900)clearInterval(iv)},40);
   anim.onfinish=()=>{f.remove();cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')}}
-function add(id,n=1,img){flyFrom(img);cart[id]=(cart[id]||0)+n;save();setTimeout(drawCart,RM?0:850);toast(`${P[id].name} added to your basket`)}
+function add(id,n=1,img){flyFrom(img);cart[id]=(cart[id]||0)+n;save();setTimeout(drawCart,RM?0:850);toast(`${itemOf(id).name} added to your basket`)}
 function drawCart(){
   $('#cc').textContent=count();
   const ids=Object.keys(cart).filter(k=>cart[k]>0);
-  $('#lines').innerHTML=ids.length?ids.map(id=>{const p=P[id];return `<div class="line"><img src="bottle.png" alt=""><div><h4>${esc(p.name)}</h4><small>${p.col} · 50 ml · ${peso(PRICE)}</small><br><span class="qty"><button data-dec="${id}" aria-label="Less">−</button><output>${cart[id]}</output><button data-inc="${id}" aria-label="More">+</button></span></div><div style="text-align:right"><div class="price" style="font-size:18px">${peso(PRICE*cart[id])}</div><button class="rm" data-rm="${id}">Remove</button></div></div>`}).join(''):'<p class="note" style="padding:40px 0">Your basket is empty — the forest is waiting.</p>';
-  $('#sub').textContent=peso(PRICE*count());
+  $('#lines').innerHTML=ids.length?ids.map(id=>{const p=itemOf(id);return `<div class="line"><img src="${p.img}" alt="" style="object-fit:cover;border-radius:8px"><div><h4>${esc(p.name)}</h4><small>${esc(p.sub)} · ${peso(p.price)}</small><br><span class="qty"><button data-dec="${id}" aria-label="Less">−</button><output>${cart[id]}</output><button data-inc="${id}" aria-label="More">+</button></span></div><div style="text-align:right"><div class="price" style="font-size:18px">${peso(p.price*cart[id])}</div><button class="rm" data-rm="${id}">Remove</button></div></div>`}).join(''):'<p class="note" style="padding:40px 0">Your basket is empty — the forest is waiting.</p>';
+  $('#sub').textContent=peso(subtotal());
 }
 $('#lines').addEventListener('click',e=>{const t=e.target;const id=t.dataset.inc||t.dataset.dec||t.dataset.rm;if(id==null)return;
   if(t.dataset.inc)cart[id]++;else if(t.dataset.dec)cart[id]--;else cart[id]=0;if(cart[id]<=0)delete cart[id];save();drawCart()});
@@ -518,15 +563,15 @@ const PAY={gcash:{name:'GCash',sub:'Pay with your GCash wallet via QR',bg:'#0a5b
 const BANKS=['BDO','BPI','UnionBank','Metrobank','Security Bank'];
 const co=$('#co'),coMain=$('#coMain'),coSide=$('#coSide');
 let ck={step:1,info:{},pay:'gcash',bank:'BDO',ref:'',proof:null,timer:null};
-const subtotal=()=>PRICE*count();
+function subtotal(){return Object.keys(cart).reduce((a,k)=>a+(cart[k]>0?itemOf(k).price*cart[k]:0),0)}
 const shipFee=()=>{const r=ck.info.region;if(!r)return null;return subtotal()>=FREE?0:SHIP[r]};
 const total=()=>subtotal()+(shipFee()||0);
 const stepsHTML=()=>`<ol class="steps">${['Delivery','Payment','Pay','Confirmed'].map((t,i)=>`<li class="${i+1===ck.step?'on':i+1<ck.step?'done':''}">${i+1}. ${t}</li>`).join('')}</ol>`;
 function side(){
   const ids=Object.keys(cart).filter(k=>cart[k]>0), sf=shipFee();
   coSide.innerHTML=`<h3 class="disp" style="font-size:24px;margin-bottom:12px">Order summary</h3>
-  ${ids.map(id=>`<div class="mini"><img src="bottle.png" alt=""><span>${esc(P[id].name)} <span style="color:var(--mute)">× ${cart[id]}</span></span><span>${peso(PRICE*cart[id])}</span></div>`).join('')}
-  <div class="row" style="margin-top:10px"><span>Subtotal (${count()} ${count()===1?'bottle':'bottles'})</span><span>${peso(subtotal())}</span></div>
+  ${ids.map(id=>{const p=itemOf(id);return `<div class="mini"><img src="${p.img}" alt="" style="object-fit:cover;border-radius:6px"><span>${esc(p.name)}${String(id).startsWith('tote:')?' · '+esc(p.sub.split(' · ')[0]):''} <span style="color:var(--mute)">× ${cart[id]}</span></span><span>${peso(p.price*cart[id])}</span></div>`}).join('')}
+  <div class="row" style="margin-top:10px"><span>Subtotal (${count()} ${count()===1?'item':'items'})</span><span>${peso(subtotal())}</span></div>
   <div class="row"><span>Shipping${ck.info.region?' · '+esc(ck.info.region):''}</span><span>${sf===null?'Next step':sf===0?'Free':peso(sf)}</span></div>
   <div class="row big"><span>Total</span><span>${peso(total())}</span></div>
   <p class="note" style="text-align:left;margin-top:14px">Free shipping on orders of ${peso(FREE)} and up. Shipping fees and bank details here are sample values for this mock store.</p>`;
@@ -660,6 +705,13 @@ function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'hom
   if(v!=='home')window.scrollTo(0,0);else if(h){const t=document.getElementById(h);if(t)t.scrollIntoView()}
   document.title=v==='home'?'Envoûter — Enchanted Extraits':'Envoûter — '+{about:'About',faqs:'FAQs',contact:'Contact us'}[v]}
 window.addEventListener('hashchange',route);route();
+// totes: option dropdowns swap the photo; add to basket per option
+document.querySelectorAll('.tcard').forEach(card=>{const t=card.dataset.tote,T=TOTES[t],sel=card.querySelector('select'),img=card.querySelector('.tpic img'),lab=card.querySelector('.tsel');
+  sel.addEventListener('change',()=>{lab.classList.remove('need');const src=sel.value?T.img(sel.value):T.thumb;img.classList.add('swap');setTimeout(()=>{img.classList.toggle('fit',t==='tri'&&!!sel.value);img.src=src;img.onload=()=>img.classList.remove('swap')},180)});
+  card.querySelector('.tadd').addEventListener('click',()=>{if(!sel.value){lab.classList.add('need');sel.focus();toast(t==='plain'?'Choose a colour first':'Choose a style first');return}add(`tote:${t}:${sel.value}`,1,img)});});
+// drop cart entries that no longer exist
+Object.keys(cart).forEach(k=>{try{itemOf(k)}catch(e){delete cart[k]}});
+
 }
 
 
