@@ -405,6 +405,7 @@ footer a{color:var(--gold)}
 @keyframes appin{from{opacity:0;transform:translate(-50%,30px)}to{opacity:1;transform:translateX(-50%)}}
 @media(display-mode:standalone){#getapp{display:none}}
 .gogo{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--moss);font-size:15px;line-height:1.45}.gogo b{display:block;margin-bottom:2px;font-weight:600}
+.gogo.pf{background:#f6e6c4;border:1px solid #e2c482}
 /* live chat bubble: Messenger + Viber */
 .chatw{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .chatb{display:flex;align-items:center;gap:10px;padding:13px 20px 13px 16px;border:0;border-radius:999px;background:linear-gradient(180deg,#ecd49f,var(--fill));color:#2e2015;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(120,84,40,.3);transition:transform .25s,box-shadow .25s}
@@ -573,6 +574,7 @@ footer a{color:var(--gold)}
       <dt>Instagram</dt><dd>@envouter</dd>
       <dt>Viber / SMS</dt><dd><a href="viber://chat?number=%2B639622955484">+63 962 295 5484</a></dd>
       <dt>Hours</dt><dd>Monday to Saturday, 9:00 AM – 6:00 PM</dd>
+      <dt>Payment</dt><dd>Payment first via GCash, Maya or bank transfer · no cash on delivery</dd>
     </dl>
     <p class="note" style="text-align:left">Email and Instagram are sample details for this mock-up.</p></div>
     <form class="f contact-f" id="cf" novalidate>
@@ -599,7 +601,7 @@ footer a{color:var(--gold)}
 <aside class="drawer" id="drawer" aria-label="Cart">
   <header><h2 class="disp" style="font-size:28px">Your basket</h2><button class="x" style="position:static;margin-left:auto" id="closeCart" aria-label="Close cart">×</button></header>
   <div class="lines" id="lines"></div>
-  <div class="foot"><div class="tot"><span>Subtotal</span><span id="sub">₱0</span></div><button class="cta" style="justify-content:center" id="checkout">Checkout</button><p class="note" id="cnote">Shipping via GoGo Xpress, fee based on distance · GCash, Maya &amp; bank transfer</p></div>
+  <div class="foot"><div class="tot"><span>Subtotal</span><span id="sub">₱0</span></div><button class="cta" style="justify-content:center" id="checkout">Checkout</button><p class="note" id="cnote">Payment first, no COD · GCash, Maya &amp; bank transfer · Shipping via GoGo Xpress, fee based on distance</p></div>
 </aside>
 <div class="co" id="co" role="dialog" aria-modal="true" aria-labelledby="coH"><div class="co-main" id="coMain"></div><aside class="co-side" id="coSide"></aside></div>
 <div class="toast" id="toast" role="status"></div>
@@ -710,6 +712,7 @@ function side(){
   <div class="row" style="margin-top:10px"><span>Subtotal (${count()} ${count()===1?'item':'items'})</span><span>${peso(subtotal())}</span></div>
   <div class="row"><span>Shipping · GoGo Xpress</span><span style="font-size:14px;color:var(--mute);text-align:right">Based on distance,<br>sent after booking</span></div>
   <div class="row big"><span>Total for items</span><span>${peso(total())}</span></div>
+  <div class="gogo pf"><b>✦ Payment first, no COD</b>We don't offer cash on delivery. Orders are prepared and shipped once payment is verified: first for your items now, then for the shipping fee once we send you the GoGo Xpress rate.</div>
   <div class="gogo"><b>🚚 Shipping by GoGo Xpress</b>The fee depends on the distance to your address. Once we book your parcel, we'll send you the exact GoGo Xpress rate, estimated delivery date and tracking number by Messenger, Viber or SMS. Pay the shipping fee and we'll send your parcel on its way.</div>
   <p class="note" style="text-align:left;margin-top:10px">Bank details here are sample values for this mock store.</p>`;
 }
@@ -833,6 +836,7 @@ const FAQ=[
  ['Orders & payment',[
   ['How much is each perfume?','Every Envoûter perfume is ₱849 for 50 ml.'],
   ['What payment methods do you accept?','GCash, Maya, and bank transfer (BDO, BPI, UnionBank, Metrobank and Security Bank).'],
+  ['Do you offer cash on delivery (COD)?','No. We follow a payment-first policy: every order is paid in full before it ships, and that includes the GoGo Xpress shipping fee. Each perfume is prepared especially for your order, so paying first lets us reserve your scents and send them out right away. It also keeps our prices at ₱849 for everyone.'],
   ['How do I know my payment went through?','After paying, upload your payment screenshot at checkout. We verify payments and send a confirmation to your email with your order number.'],
   ['Can I change or cancel my order?','Message us as soon as possible with your order number. We can change or cancel orders that haven’t been shipped yet.']]],
  ['Shipping & delivery',[
