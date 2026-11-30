@@ -292,6 +292,9 @@ footer a{color:#e2c482}
 .tpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;left:0;transform:none!important;filter:none!important;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .35s,filter .9s!important;z-index:1}
 .tpic img.swap{opacity:0}
 .tcard[data-tote=tri] .tpic{background:#f2eee8}
+.cpic{height:380px;background:#f3f2f0}
+.cpic img{object-fit:cover}
+.caps{background:linear-gradient(180deg,#f3e8d3,var(--bg))}
 .tpic img.fit{object-fit:contain}
 .tpic .tglow{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 50% 55%,rgba(255,196,110,.55),rgba(230,150,60,.18) 55%,transparent 80%);mix-blend-mode:soft-light;opacity:0;transform:scale(.8);transition:opacity 1.2s,transform 1.3s cubic-bezier(.22,1,.36,1)}
 .tcard:hover .tpic img{transform:scale(1.05)!important;filter:brightness(1.06) saturate(1.1)!important}
@@ -320,7 +323,7 @@ footer a{color:#e2c482}
 <body>
 <header>
   <a href="#top" aria-label="Envoûter home"><img src="logo_gold.png" alt="Envoûter"></a>
-  <nav id="nav"><a href="#shop" data-v="home">Shop</a><div class="dd"><a href="#groves" data-v="home" class="ddt" aria-haspopup="true" aria-expanded="false">Collections <span class="car" aria-hidden="true">▾</span></a><div class="ddm" role="menu"><a role="menuitem" href="#shop" data-v="home" data-col="Homme">Homme <small>The Oak Grove</small></a><a role="menuitem" href="#shop" data-v="home" data-col="Femme">Femme <small>The Rose Glade</small></a><a role="menuitem" href="#shop" data-v="home" data-col="Tous">Tous <small>The Moonlit Clearing</small></a><span class="ddsep"></span><a role="menuitem" href="#totes" data-v="home">Totes <small>Canvas tote bags</small></a></div></div><a href="#about" data-v="about">About</a><a href="#faqs" data-v="faqs">FAQs</a><a href="#contact" data-v="contact">Contact us</a></nav>
+  <nav id="nav"><a href="#shop" data-v="home">Shop</a><div class="dd"><a href="#groves" data-v="home" class="ddt" aria-haspopup="true" aria-expanded="false">Collections <span class="car" aria-hidden="true">▾</span></a><div class="ddm" role="menu"><a role="menuitem" href="#shop" data-v="home" data-col="Homme">Homme <small>The Oak Grove</small></a><a role="menuitem" href="#shop" data-v="home" data-col="Femme">Femme <small>The Rose Glade</small></a><a role="menuitem" href="#shop" data-v="home" data-col="Tous">Tous <small>The Moonlit Clearing</small></a><span class="ddsep"></span><a role="menuitem" href="#totes" data-v="home">Totes <small>Canvas tote bags</small></a><a role="menuitem" href="#caps" data-v="home">Caps <small>Five-panel caps</small></a></div></div><a href="#about" data-v="about">About</a><a href="#faqs" data-v="faqs">FAQs</a><a href="#contact" data-v="contact">Contact us</a></nav>
   <button class="cartbtn" id="openCart" aria-label="Open cart">Cart <b id="cc">0</b></button>
 </header>
 
@@ -397,6 +400,21 @@ footer a{color:#e2c482}
         <p class="tease">Olive, caramel and sand canvas pieced together, finished with the Envoûter woven label.</p>
         <label class="tsel"><span>Style</span><select aria-label="Style"><option value="">Choose a style</option><option>Vertical</option><option>Horizontal</option></select></label>
         <div class="buy"><span class="price">₱375</span><button class="add tadd">Add to basket</button></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band totes caps" id="caps"><div class="wrap">
+  <div class="sec-h"><h2>Crown the spell</h2><p>Five-panel canvas caps embroidered with the Envoûter wave, in six colourways.</p></div>
+  <div class="tgrid">
+    <article class="card tcard" data-tote="cap">
+      <div class="pic tpic cpic"><span class="tglow"></span><img src="caps/cap-purple.jpg" alt="Envoûter five-panel cap" loading="lazy"><span class="tag">Cap</span></div>
+      <div class="body">
+        <h3>Envoûter Wave Cap</h3>
+        <p class="tease">Five-panel canvas cap with the embroidered Envoûter wave, flat brim and adjustable back.</p>
+        <label class="tsel"><span>Colour</span><select aria-label="Colour"><option value="">Choose a colour</option><option value="Purple">Purple · Mustard · Green</option><option value="Olive">Olive · Mustard · Rust</option><option value="Black">Black · Sand</option><option value="Navy">Navy · Sand</option><option value="Maroon">Maroon · Sand</option><option value="Teal">Teal · Mustard · Pink</option></select></label>
+        <div class="buy"><span class="price">₱695</span><button class="add tadd">Add to basket</button></div>
       </div>
     </article>
   </div>
@@ -481,7 +499,7 @@ footer a{color:#e2c482}
 </main>
 
 <footer>
-  <img src="logo_gold.png" alt="Envoûter"><br><nav class="flinks"><a href="#shop">Shop</a><a href="#totes">Totes</a><a href="#about">About</a><a href="#faqs">FAQs</a><a href="#contact">Contact us</a><a href="#ritual">Care &amp; ritual</a></nav>
+  <img src="logo_gold.png" alt="Envoûter"><br><nav class="flinks"><a href="#shop">Shop</a><a href="#totes">Totes</a><a href="#caps">Caps</a><a href="#about">About</a><a href="#faqs">FAQs</a><a href="#contact">Contact us</a><a href="#ritual">Care &amp; ritual</a></nav>
   Extrait de parfum · Natural spray · Vaporisateur · 50 ml / 1.69 fl oz<br>
   <span style="display:block;font:17px Marcellus,serif;color:#e2c482;letter-spacing:.08em;margin:4px 0 8px">www.envouter.com</span>
   <span style="font-size:14px">Mock storefront for preview — no real orders or payments are taken.</span>
@@ -501,8 +519,8 @@ footer a{color:#e2c482}
 <script>
 {
 const PRICE=849, peso=n=>'₱'+n.toLocaleString('en-PH');
-const TOTES={plain:{name:'Plain Canvas Tote',price:290,thumb:'totes/plain-all.jpg',img:v=>`totes/plain-${v.toLowerCase()}.jpg`},tri:{name:'Tricolor Tote',price:375,thumb:'totes/tri-both.jpg',img:v=>`totes/tri-${v.toLowerCase()}.jpg`}};
-function itemOf(k){k=String(k);if(k.startsWith('tote:')){const[,t,v]=k.split(':'),T=TOTES[t];return{name:T.name,sub:`${v} · canvas tote`,price:T.price,img:T.img(v)}}
+const TOTES={plain:{name:'Plain Canvas Tote',price:290,thumb:'totes/plain-all.jpg',img:v=>`totes/plain-${v.toLowerCase()}.jpg`},tri:{name:'Tricolor Tote',price:375,thumb:'totes/tri-both.jpg',img:v=>`totes/tri-${v.toLowerCase()}.jpg`},cap:{name:'Envoûter Wave Cap',price:695,thumb:'caps/cap-purple.jpg',img:v=>`caps/cap-${v.toLowerCase()}.jpg`,kind:'cap'}};
+function itemOf(k){k=String(k);if(k.startsWith('tote:')){const[,t,v]=k.split(':'),T=TOTES[t];return{name:T.name,sub:`${v} · ${T.kind==='cap'?'five-panel cap':'canvas tote'}`,price:T.price,img:T.img(v)}}
   const p=P[k];return{name:p.name,sub:`${p.col} · 50 ml`,price:PRICE,img:'bottle.png'}}
 const MOOD={Fresh:'#b9e29a',Aquatic:'#7fc8d8',Green:'#8fc77a',Floral:'#e7a3c0',Fruity:'#f0a868',Spicy:'#e0704f',Woody:'#b88a5a',Leather:'#a06e4c',Amber:'#e6b25a',Gourmand:'#d49a6a',Oud:'#a46fb0',Musky:'#d9cfe6',Powdery:'#c9b6e0'};
 const GROVE={Homme:'The Oak Grove',Femme:'The Rose Glade',Tous:'The Moonlit Clearing'};
@@ -714,7 +732,7 @@ $('#cf').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 const VIEWS=['about','faqs','contact'];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';
   document.getElementById('v-home').hidden=v!=='home';VIEWS.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
-  document.querySelectorAll('#nav > a,#nav .ddt').forEach(a=>{const cur=v==='home'?(a.classList.contains('ddt')?['groves','totes'].includes(h):a.getAttribute('href')==='#'+(h||'shop')&&h):a.dataset.v===v;cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.querySelectorAll('#nav > a,#nav .ddt').forEach(a=>{const cur=v==='home'?(a.classList.contains('ddt')?['groves','totes','caps'].includes(h):a.getAttribute('href')==='#'+(h||'shop')&&h):a.dataset.v===v;cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   if(v!=='home')window.scrollTo(0,0);else if(h){const t=document.getElementById(h);if(t)t.scrollIntoView()}
   document.title=v==='home'?'Envoûter — Enchanted Extraits':'Envoûter — '+{about:'About',faqs:'FAQs',contact:'Contact us'}[v]}
 window.addEventListener('hashchange',route);route();
@@ -728,7 +746,7 @@ window.addEventListener('hashchange',route);route();
 // totes: option dropdowns swap the photo; add to basket per option
 document.querySelectorAll('.tcard').forEach(card=>{const t=card.dataset.tote,T=TOTES[t],sel=card.querySelector('select'),img=card.querySelector('.tpic img'),lab=card.querySelector('.tsel');
   sel.addEventListener('change',()=>{lab.classList.remove('need');const src=sel.value?T.img(sel.value):T.thumb;img.classList.add('swap');setTimeout(()=>{img.classList.toggle('fit',t==='tri'&&!!sel.value);img.src=src;img.onload=()=>img.classList.remove('swap')},180)});
-  card.querySelector('.tadd').addEventListener('click',()=>{if(!sel.value){lab.classList.add('need');sel.focus();toast(t==='plain'?'Choose a colour first':'Choose a style first');return}add(`tote:${t}:${sel.value}`,1,img)});});
+  card.querySelector('.tadd').addEventListener('click',()=>{if(!sel.value){lab.classList.add('need');sel.focus();toast(t==='tri'?'Choose a style first':'Choose a colour first');return}add(`tote:${t}:${sel.value}`,1,img)});});
 // drop cart entries that no longer exist
 Object.keys(cart).forEach(k=>{try{itemOf(k)}catch(e){delete cart[k]}});
 
