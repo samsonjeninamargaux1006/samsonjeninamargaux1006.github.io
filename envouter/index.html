@@ -872,38 +872,38 @@ document.getElementById('timebar').addEventListener('click',e=>{const b=e.target
 // Forest ambience, synthesised live: wind gusts, rustling leaves, birdsong, a distant stream.
 {const btn=document.getElementById('sndb');let ctx=null,master=null,on=false,timers=[];
  let pref=null;try{pref=localStorage.getItem('env-sound')}catch(e){}
- const noiseBuf=c=>{const b=c.createBuffer(1,c.sampleRate*4,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+0.02*w)/1.02;d[i]=l*3.5+w*0.15}return b};
+ const noiseBuf=c=>{const b=c.createBuffer(1,c.sampleRate*4,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+0.02*w)/1.02;d[i]=l*3.5}return b};
  function build(){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0;
    const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);const nb=noiseBuf(ctx);
    const loop=(f)=>{const s=ctx.createBufferSource();s.buffer=nb;s.loop=true;s.start(0,Math.random()*3);return s};
    // calm breeze: airy band of noise, low rumble removed, very soft slow swell
    {const s=loop(),hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter(),g=ctx.createGain();
-    hp.type='highpass';hp.frequency.value=220;hp.Q.value=.5;lp.type='lowpass';lp.frequency.value=1100;lp.Q.value=.3;g.gain.value=.022;
-    const l1=ctx.createOscillator(),l1g=ctx.createGain();l1.frequency.value=.03;l1g.gain.value=.008;l1.connect(l1g);l1g.connect(g.gain);
+    hp.type='highpass';hp.frequency.value=220;hp.Q.value=.5;lp.type='lowpass';lp.frequency.value=1100;lp.Q.value=.3;g.gain.value=.012;
+    const l1=ctx.createOscillator(),l1g=ctx.createGain();l1.frequency.value=.02;l1g.gain.value=.004;l1.connect(l1g);l1g.connect(g.gain);
     s.connect(hp);hp.connect(lp);lp.connect(g);g.connect(master);l1.start()}
    // distant stream: band-passed noise, steady and soft
-   {const s=loop(),bp=ctx.createBiquadFilter(),g=ctx.createGain();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.6;g.gain.value=.035;s.connect(bp);bp.connect(g);g.connect(master)}
+   {const s=loop(),bp=ctx.createBiquadFilter(),g=ctx.createGain();bp.type='bandpass';bp.frequency.value=1200;bp.Q.value=.8;g.gain.value=.014;s.connect(bp);bp.connect(g);g.connect(master)}
    // leaves: short high-passed noise rustles timed with gusts
    const rustle=()=>{if(!on)return;const t=ctx.currentTime,s=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),g=ctx.createGain(),pn=ctx.createStereoPanner?ctx.createStereoPanner():null;
-     s.buffer=nb;hp.type='highpass';hp.frequency.value=2500+Math.random()*2500;const dur=.6+Math.random()*1.6,pk=.05+Math.random()*.07;
+     s.buffer=nb;hp.type='bandpass';hp.frequency.value=2200+Math.random()*1200;hp.Q.value=.7;const dur=1.2+Math.random()*1.8,pk=.012+Math.random()*.012;
      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+dur*.35);g.gain.linearRampToValueAtTime(0,t+dur);
      s.connect(hp);hp.connect(g);if(pn){pn.pan.value=Math.random()*1.6-.8;g.connect(pn);pn.connect(master)}else g.connect(master);
-     s.start(t,Math.random()*3,dur);timers.push(setTimeout(rustle,900+Math.random()*3200))};
+     s.start(t,Math.random()*3,dur);timers.push(setTimeout(rustle,4000+Math.random()*7000))};
    // birds: little FM chirp phrases from random directions
    const chirp=(t,f0,f1,dur,vol,pan)=>{const o=ctx.createOscillator(),g=ctx.createGain(),m=ctx.createOscillator(),mg=ctx.createGain(),pn=ctx.createStereoPanner?ctx.createStereoPanner():null;
-     o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);m.frequency.value=30+Math.random()*40;mg.gain.value=f0*.04;m.connect(mg);mg.connect(o.frequency);
+     o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);m.frequency.value=18+Math.random()*14;mg.gain.value=f0*.015;m.connect(mg);mg.connect(o.frequency);
      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0005,t+dur);
      o.connect(g);if(pn){pn.pan.value=pan;g.connect(pn);pn.connect(master)}else g.connect(master);o.start(t);m.start(t);o.stop(t+dur+.05);m.stop(t+dur+.05)};
    const SONGS=[ // different birds
-     (t,p)=>{for(let i=0;i<3;i++)chirp(t+i*.16,3600,4800,.09,.05,p)},
-     (t,p)=>{chirp(t,2600,3900,.14,.05,p);chirp(t+.22,3900,2400,.22,.045,p)},
-     (t,p)=>{const n=4+Math.floor(Math.random()*4);for(let i=0;i<n;i++)chirp(t+i*.075,5200-i*120,4300-i*120,.05,.035,p)},
-     (t,p)=>{chirp(t,2100,2900,.3,.035,p);chirp(t+.45,2100,2900,.3,.03,p)}];
+     (t,p)=>{for(let i=0;i<3;i++)chirp(t+i*.16,3600,4800,.09,.022,p)},
+     (t,p)=>{chirp(t,2600,3900,.14,.022,p);chirp(t+.22,3900,2400,.22,.02,p)},
+     (t,p)=>{const n=4+Math.floor(Math.random()*4);for(let i=0;i<n;i++)chirp(t+i*.075,5200-i*120,4300-i*120,.05,.016,p)},
+     (t,p)=>{chirp(t,2100,2900,.3,.018,p);chirp(t+.45,2100,2900,.3,.015,p)}];
    const bird=()=>{if(!on)return;const t=ctx.currentTime+.05,p=Math.random()*1.6-.8;SONGS[Math.floor(Math.random()*SONGS.length)](t,p);
-     if(Math.random()<.35)setTimeout(()=>on&&SONGS[Math.floor(Math.random()*SONGS.length)](ctx.currentTime+.05,p),500+Math.random()*700);
-     timers.push(setTimeout(bird,2200+Math.random()*5200))};
+     if(Math.random()<.2)setTimeout(()=>on&&SONGS[Math.floor(Math.random()*SONGS.length)](ctx.currentTime+.05,p),500+Math.random()*700);
+     timers.push(setTimeout(bird,4500+Math.random()*7500))};
    build.rustle=rustle;build.bird=bird}
- function start(){if(on)return;if(!ctx)build();ctx.resume();on=true;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.9,ctx.currentTime,1.2);
+ function start(){if(on)return;if(!ctx)build();ctx.resume();on=true;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.55,ctx.currentTime,2.5);
    build.rustle();timers.push(setTimeout(build.bird,1200));btn.setAttribute('aria-pressed','true');try{localStorage.setItem('env-sound','on')}catch(e){}}
  function stop(save){if(!on)return;on=false;timers.forEach(clearTimeout);timers=[];master.gain.setTargetAtTime(0,ctx.currentTime,.35);setTimeout(()=>{if(!on)ctx.suspend()},1500);
    btn.setAttribute('aria-pressed','false');if(save)try{localStorage.setItem('env-sound','off')}catch(e){}}
