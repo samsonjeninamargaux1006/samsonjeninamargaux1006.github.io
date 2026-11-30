@@ -333,6 +333,18 @@ footer a{color:#e2c482}
 .acc em{font-style:normal;font-size:13px;color:var(--mute);min-width:34px}
 .acc.on .abar{outline:2px solid var(--gold);outline-offset:2px;font-weight:600}
 .acc.on em{color:var(--gold);font-weight:600}
+
+/* day / night */
+.timebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 12px}
+.tlab{font-size:15px;color:var(--mute);margin-right:4px}
+.tchip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.tchip b{font-weight:400}
+.tchip[data-t=day] b{color:#d89a1e}.tchip[data-t=night] b{color:#5b5f9e}
+.tchip[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#2e2015}
+.tchip[aria-pressed=true] b{color:#2e2015}
+.thint{flex-basis:100%;font-size:14px;color:var(--mute);font-style:italic}
+.tbadge{margin-left:8px;padding:1px 9px;border-radius:999px;font-size:13px;white-space:nowrap}
+.t-day{background:#fbefcf;color:#8a5a0c}.t-night{background:#e3e2f1;color:#3d3f78}.t-both{background:#efe6f3;color:#5d4370}
 /* live chat bubble: Messenger + Viber */
 .chatw{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .chatb{display:flex;align-items:center;gap:10px;padding:13px 20px 13px 16px;border:0;border-radius:999px;background:linear-gradient(180deg,#ecd49f,var(--fill));color:#2e2015;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(120,84,40,.3);transition:transform .25s,box-shadow .25s}
@@ -407,6 +419,7 @@ footer a{color:#e2c482}
     <input class="search" id="q" type="search" placeholder="Search by perfume name — Aventus, Santal 33, La Belle…" aria-label="Search perfumes by name">
     <select id="sort" aria-label="Sort"><option value="grove">By grove</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select>
   </div>
+  <div class="timebar" id="timebar" role="group" aria-label="Best time to wear"><span class="tlab">Best worn</span><button class="tchip" data-t="All" aria-pressed="true">Any time</button><button class="tchip" data-t="day" aria-pressed="false"><b aria-hidden="true">☀</b> Day</button><button class="tchip" data-t="night" aria-pressed="false"><b aria-hidden="true">☾</b> Night</button><small class="thint">Day: fresh, citrus, green and aquatic scents for warm, bright hours. Night: amber, vanilla, oud, leather and spice for evenings and cooler air. Versatile scents appear in both.</small></div>
   <div class="chips" id="chips"></div>
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
@@ -551,15 +564,16 @@ footer a{color:#e2c482}
 <script>
 {
 const PRICE=849, peso=n=>'₱'+n.toLocaleString('en-PH');
+const TLAB={day:'☀ Day',night:'☾ Night',both:'☀☾ Day & night'};
 const TOTES={plain:{name:'Plain Canvas Tote',price:290,thumb:'totes/plain-all.jpg',img:v=>`totes/plain-${v.toLowerCase()}.jpg`},tri:{name:'Tricolor Tote',price:375,thumb:'totes/tri-both.jpg',img:v=>`totes/tri-${v.toLowerCase()}.jpg`},cap:{name:'Envoûter Wave Cap',price:695,thumb:'caps/cap-all.jpg',img:v=>`caps/cap-${v.toLowerCase()}.jpg`,kind:'cap'}};
 function itemOf(k){k=String(k);if(k.startsWith('tote:')){const[,t,v]=k.split(':'),T=TOTES[t];return{name:T.name,sub:`${v} · ${T.kind==='cap'?'five-panel cap':'canvas tote'}`,price:T.price,img:T.img(v)}}
   const p=P[k];return{name:p.name,sub:`${p.col} · 50 ml`,price:PRICE,img:'bottle.png'}}
 const MOOD={Fresh:'#b9e29a',Aquatic:'#7fc8d8',Green:'#8fc77a',Floral:'#e7a3c0',Fruity:'#f0a868',Spicy:'#e0704f',Woody:'#b88a5a',Leather:'#a06e4c',Amber:'#e6b25a',Gourmand:'#d49a6a',Oud:'#a46fb0',Musky:'#d9cfe6',Powdery:'#c9b6e0'};
 const GROVE={Homme:'The Oak Grove',Femme:'The Rose Glade',Tous:'The Moonlit Clearing'};
-const P=window.PERFUMES.map((p,i)=>({id:i,col:p[0],name:p[1],mood:p[2],notes:p[3],desc:p[4],acc:p[5]||[p[2]],frag:p[6]||[]}));
+const P=window.PERFUMES.map((p,i)=>({id:i,col:p[0],name:p[1],mood:p[2],notes:p[3],desc:p[4],acc:p[5]||[p[2]],frag:p[6]||[],time:p[7]||'both'}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
-let st={col:'All',mood:'All',q:'',sort:'grove'};
+let st={col:'All',mood:'All',q:'',sort:'grove',time:'All'};
 let cart={};try{cart=JSON.parse(localStorage.getItem('env-cart')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('env-cart',JSON.stringify(cart))}catch(e){}};
 
@@ -573,12 +587,12 @@ $('#chips').innerHTML=['All',...Object.keys(MOOD)].map(m=>`<button class="chip" 
 const tease=d=>d.split('. ')[0]+'.';
 const card=p=>`<article class="card g-${p.col}" style="--c:${MOOD[p.mood]}">
   <button class="pic hasbg" data-bg="notes/${String(p.id).padStart(2,'0')}.jpg" data-open="${p.id}" aria-label="View ${esc(p.name)}"><span class="shadow"></span><span class="back"></span><img src="bottle.png" alt="" loading="lazy"><span class="inner"></span><span class="tag">${esc(p.name)}</span></button>
-  <div class="body"><div class="meta"><i></i>${p.col} · ${p.mood}</div>
+  <div class="body"><div class="meta"><i></i>${p.col} · ${p.mood}<span class="tbadge t-${p.time}" title="Best time to wear">${TLAB[p.time]}</span></div>
   <h3>${esc(p.name)} <em>genre</em></h3><p class="tease">${esc(tease(p.desc))}</p>
   <div class="buy"><span class="price">${peso(PRICE)}</span><button class="add" data-add="${p.id}">Add to basket</button></div></div></article>`;
 function render(){
   const q=st.q.trim().toLowerCase(), order={Homme:0,Femme:1,Tous:2};
-  let list=P.filter(p=>(st.col==='All'||p.col===st.col)&&(st.mood==='All'||p.acc.includes(st.mood))&&(!q||p.name.toLowerCase().includes(q)));
+  let list=P.filter(p=>(st.col==='All'||p.col===st.col)&&(st.mood==='All'||p.acc.includes(st.mood))&&(!q||p.name.toLowerCase().includes(q))&&(st.time==='All'||p.time===st.time||p.time==='both'));
   if(st.sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
   else if(st.sort==='za')list.sort((a,b)=>b.name.localeCompare(a.name));
   else list.sort((a,b)=>order[a.col]-order[b.col]||a.id-b.id);
@@ -724,7 +738,7 @@ function openP(id){const p=P[id];let q=1;
   modal.style.setProperty('--c',MOOD[p.mood]);
   modal.innerHTML=`<button class="x" id="mx" aria-label="Close">×</button>
   <div class="pic lit hasbg g-${p.col}" style="--bg:url(notes/${String(p.id).padStart(2,'0')}.jpg)"><span class="back"></span><img src="bottle.png" alt="${esc(p.name)} bottle"><span class="inner"></span><span class="tag">${esc(p.name)}</span></div>
-  <div class="mbody"><div class="meta" style="--c:${MOOD[p.mood]}"><i></i>${p.col} · ${GROVE[p.col]} · ${p.mood}</div>
+  <div class="mbody"><div class="meta" style="--c:${MOOD[p.mood]}"><i></i>${p.col} · ${GROVE[p.col]} · ${p.mood}<span class="tbadge t-${p.time}">${TLAB[p.time]}</span></div>
   <h2 id="mName">${esc(p.name)} <em style="font:italic 20px 'EB Garamond';color:var(--mute)">genre</em></h2>
   <p class="spell">${esc(p.desc)}</p>
   <ul class="notes">${p.notes.map((n,i)=>`<li><span>${p.notes.length===1?'Accord':LABEL[i]}</span>${esc(n)}</li>`).join('')}</ul>
@@ -792,6 +806,9 @@ window.addEventListener('hashchange',route);route();
  b.addEventListener('click',e=>{e.stopPropagation();const o=w.classList.toggle('open');b.setAttribute('aria-expanded',o)});
  document.addEventListener('click',e=>{if(!w.contains(e.target)){w.classList.remove('open');b.setAttribute('aria-expanded','false')}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')w.classList.remove('open')});}
+
+// best-time-to-wear filter
+document.getElementById('timebar').addEventListener('click',e=>{const b=e.target.closest('.tchip');if(!b)return;st.time=b.dataset.t;document.querySelectorAll('.tchip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 
 // totes: option dropdowns swap the photo; add to basket per option
 document.querySelectorAll('.tcard').forEach(card=>{const t=card.dataset.tote,T=TOTES[t],sel=card.querySelector('select'),img=card.querySelector('.tpic img'),lab=card.querySelector('.tsel');
