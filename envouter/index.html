@@ -410,7 +410,7 @@ footer a{color:var(--gold)}
  animation:pageshade 1s cubic-bezier(.25,.8,.3,1) both}
 @keyframes pageshade{0%{opacity:1;transform:translateX(0)}70%{opacity:.6}100%{opacity:0;transform:translateX(30%)}}
 .modal.bloom::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;z-index:21;pointer-events:none;border-radius:22px 0 0 22px;
- background:linear-gradient(180deg,#e9c97f,#b98a3c,#e9c97f);box-shadow:0 0 18px rgba(226,180,90,.7);animation:edge 1.2s ease-out both}
+ background:linear-gradient(180deg,#5a3315,#3a200c,#5a3315);box-shadow:0 0 16px rgba(60,30,8,.55);animation:edge 1.2s ease-out both}
 @keyframes edge{0%,60%{opacity:1}100%{opacity:0}}
 .veil.on{animation:veilin .6s ease both}
 @keyframes veilin{from{backdrop-filter:blur(0);opacity:0}to{opacity:1}}
@@ -432,6 +432,29 @@ footer a{color:var(--gold)}
 @keyframes grow{from{clip-path:inset(0 100% 0 0 round 8px)}to{clip-path:inset(0 0 0 0 round 8px)}}
 .modal.bloom .ww i{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:inherit}
 @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+
+/* craft-book page */
+.modal{overflow:hidden;background:transparent;border:0;border-radius:0;box-shadow:none;
+ -webkit-mask:url(page-edge.png) center/100% 100% no-repeat;mask:url(page-edge.png) center/100% 100% no-repeat}
+.modal.on{display:block}
+.mscroll{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);max-height:90vh;overflow:auto;background:#e4cda4 url(paper.jpg) center/cover;color:#2c1e12}
+@media(max-width:760px){.mscroll{grid-template-columns:minmax(0,1fr)}}
+.burn{position:absolute;inset:0;pointer-events:none;z-index:30;background:url(burn.png) center/100% 100% no-repeat}
+.modal .x{z-index:31;background:rgba(240,224,190,.9);border:1px solid rgba(90,55,20,.35);top:28px;right:30px}
+.modal .pic.lit{width:auto;overflow:visible;margin:56px 4px 56px 56px;border-radius:2px;box-shadow:0 2px 0 rgba(255,255,255,.4) inset,2px 4px 14px rgba(60,35,10,.35);transform:rotate(-1.2deg);background:#f4ead6;outline:8px solid #f6eedd;outline-offset:-8px}
+@media(max-width:760px){.modal .pic.lit{margin:60px 34px 26px;height:300px;min-height:0}}
+@media(min-width:761px){.modal .pic.lit{height:calc(min(90vh,100%) - 112px)!important;top:56px!important}}
+.modal .pic.hasbg::before{filter:sepia(.28) saturate(.9) contrast(.95)}
+.tape{position:absolute;z-index:6;width:96px;height:26px;background:linear-gradient(180deg,rgba(214,190,140,.78),rgba(196,168,112,.78));box-shadow:0 1px 2px rgba(60,35,10,.25);
+ clip-path:polygon(3% 8%,10% 0,20% 10%,32% 2%,45% 9%,58% 1%,70% 8%,82% 0,92% 9%,100% 3%,97% 92%,88% 100%,76% 91%,64% 99%,52% 92%,40% 100%,28% 92%,16% 99%,6% 91%,0 97%)}
+.tape.t1{top:-8px;left:-22px;transform:rotate(-38deg)}.tape.t2{bottom:-6px;right:-24px;transform:rotate(-36deg)}
+.modal .mbody{padding:56px 56px 52px 34px}
+@media(max-width:760px){.modal .mbody{padding:24px 34px 56px}}
+.modal .mbody h3,.modal .mbody h2{color:#2a1a0d}
+.modal .when{background:rgba(120,80,30,.08);border:1px dashed rgba(120,80,30,.35)}
+.modal .notes li{border-color:rgba(110,70,25,.25)}
+.modal .abar{box-shadow:inset 0 -1px 0 rgba(0,0,0,.12),0 1px 0 rgba(255,255,255,.3);filter:saturate(.85) sepia(.12)}
+.modal .tag{font-family:'Marcellus',serif}
 /* live chat bubble: Messenger + Viber */
 .chatw{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .chatb{display:flex;align-items:center;gap:10px;padding:13px 20px 13px 16px;border:0;border-radius:999px;background:linear-gradient(180deg,#ecd49f,var(--fill));color:#2e2015;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(120,84,40,.3);transition:transform .25s,box-shadow .25s}
@@ -830,6 +853,12 @@ function magicOpen(){if(RM)return;const r=lastPick,vw=innerWidth,vh=innerHeight;
       if(p.star){g.save();g.translate(p.x,p.y);g.rotate(t/300);g.fillStyle=`rgba(${p.c},${al})`;g.beginPath();for(let k=0;k<4;k++){g.rotate(1.5708);g.moveTo(0,0);g.quadraticCurveTo(p.r*.6,p.r*.6,0,p.r*3.2)}g.fill();g.restore()}
       else{const gr=g.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3);gr.addColorStop(0,`rgba(${p.c},${al})`);gr.addColorStop(1,`rgba(${p.c},0)`);g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,p.r*3,0,6.283);g.fill()}}
     if(alive&&t-t0<2200)requestAnimationFrame(f);else cv.remove()})(t0);}
+
+// craft-book page: wrap the window so the burnt edge and paper stay fixed while the page scrolls
+function bookify(){if(modal.querySelector(':scope>.mscroll'))return;const w=document.createElement('div');w.className='mscroll';
+  while(modal.firstChild)w.appendChild(modal.firstChild);modal.appendChild(w);
+  const b=document.createElement('span');b.className='burn';b.setAttribute('aria-hidden','true');modal.appendChild(b);
+  const pic=w.querySelector('.pic');if(pic){const t1=document.createElement('i');t1.className='tape t1';const t2=document.createElement('i');t2.className='tape t2';pic.append(t1,t2)}}
 function openP(id){const p=P[id];let q=1;
   modal.style.setProperty('--c',MOOD[p.mood]);
   modal.innerHTML=`<button class="x" id="mx" aria-label="Close">×</button>
@@ -844,7 +873,7 @@ function openP(id){const p=P[id];let q=1;
   <div class="buy"><span class="price" style="font-size:30px">${peso(PRICE)}</span>
   <span class="qty"><button id="qd" aria-label="Less">−</button><output id="qv">1</output><button id="qi" aria-label="More">+</button></span></div>
   <button class="cta" id="madd" style="justify-content:center">Add to basket</button></div>`;
-  veil.classList.add('on');modal.classList.add('on');magicOpen();
+  bookify();veil.classList.add('on');modal.classList.add('on');magicOpen();
   $('#mx').onclick=closeAll;$('#qd').onclick=()=>{q=Math.max(1,q-1);$('#qv').textContent=q};$('#qi').onclick=()=>{q++;$('#qv').textContent=q};
   $('#madd').onclick=()=>{add(id,q,modal.querySelector('.pic img'));closeAll()};$('#mx').focus();
 }
