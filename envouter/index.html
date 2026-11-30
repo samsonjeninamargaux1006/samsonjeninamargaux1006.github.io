@@ -907,6 +907,17 @@ document.getElementById('timebar').addEventListener('click',e=>{const b=e.target
    build.rustle();timers.push(setTimeout(build.bird,1200));btn.setAttribute('aria-pressed','true');try{localStorage.setItem('env-sound','on')}catch(e){}}
  function stop(save){if(!on)return;on=false;timers.forEach(clearTimeout);timers=[];master.gain.setTargetAtTime(0,ctx.currentTime,.35);setTimeout(()=>{if(!on)ctx.suspend()},1500);
    btn.setAttribute('aria-pressed','false');if(save)try{localStorage.setItem('env-sound','off')}catch(e){}}
+ // short magic chime on clicks: a quick rising sparkle of soft bell tones (plays while sounds are on)
+ let fxGain=null,lastFx=0;
+ function sparkle(){if(!ctx||!on)return;const now=ctx.currentTime;if(now-lastFx<.08)return;lastFx=now;
+   if(!fxGain){fxGain=ctx.createGain();fxGain.gain.value=.5;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7000;fxGain.connect(lp);lp.connect(ctx.destination)}
+   const base=[1318.5,1661.2,1975.5,2637][Math.floor(Math.random()*4)],steps=[1,1.26,1.5,2];
+   steps.forEach((m,i)=>{const t=now+i*.045,o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();
+     o.type='sine';o2.type='sine';o.frequency.value=base*m;o2.frequency.value=base*m*2.01;
+     const v=.05*(1-i*.15);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0004,t+.55);
+     const g2=ctx.createGain();g2.gain.value=.25;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(fxGain);o.start(t);o2.start(t);o.stop(t+.6);o2.stop(t+.6)})}
+ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('button,a,select,label,.chip,.tab,.tchip,[data-open]');if(!el||el.id==='sndb')return;setTimeout(sparkle,0)},true);
+ document.addEventListener('change',e=>{if(e.target.matches('select'))sparkle()},true);
  btn.addEventListener('click',e=>{e.stopPropagation();on?stop(true):start()});
  // browsers only allow sound after a visitor interacts: begin on their first click / tap / key, unless they turned it off before
  const first=e=>{['pointerdown','keydown','touchstart'].forEach(t=>removeEventListener(t,first,true));if(e.target.closest&&e.target.closest('#sndb'))return;if(pref!=='off')start()};
