@@ -406,6 +406,11 @@ footer a{color:var(--gold)}
 @media(display-mode:standalone){#getapp{display:none}}
 .gogo{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--moss);font-size:15px;line-height:1.45}.gogo b{display:block;margin-bottom:2px;font-weight:600}
 .gogo.pf{background:#f6e6c4;border:1px solid #e2c482}
+
+/* performance: skip off-screen cards, lighter effects on touch screens */
+.grid .card{content-visibility:auto;contain-intrinsic-size:auto 470px}
+.grid .card[hidden]{display:none}
+@media (hover:none){.card .pic .back,.card .pic .inner{display:none}.fl-rays i{filter:blur(8px)}}
 /* live chat bubble: Messenger + Viber */
 .chatw{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .chatb{display:flex;align-items:center;gap:10px;padding:13px 20px 13px 16px;border:0;border-radius:999px;background:linear-gradient(180deg,#ecd49f,var(--fill));color:#2e2015;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(120,84,40,.3);transition:transform .25s,box-shadow .25s}
@@ -657,14 +662,22 @@ function render(){
   if(st.sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
   else if(st.sort==='za')list.sort((a,b)=>b.name.localeCompare(a.name));
   else list.sort((a,b)=>order[a.col]-order[b.col]||a.id-b.id);
-  $('#grid').innerHTML=list.length?list.map(card).join(''):`<p class="empty">No spell in the forest matches “${esc(st.q)}”. Try a note like rose, oud or vanilla.</p>`;
+  // build every card once, then just show/hide and reorder (much faster than rebuilding)
+  const grid=$('#grid');
+  if(!render.els){grid.innerHTML=P.map(card).join('');render.els={};grid.querySelectorAll('.card').forEach(el=>{render.els[el.querySelector('[data-open]').dataset.open]=el});render.order=''}
+  const show=new Set(list.map(p=>p.id)),key=list.map(p=>p.id).join(',');
+  if(st.sort!==render.sorted){const frag=document.createDocumentFragment();
+    const all=[...P];if(st.sort==='az')all.sort((a,b)=>a.name.localeCompare(b.name));else if(st.sort==='za')all.sort((a,b)=>b.name.localeCompare(a.name));else all.sort((a,b)=>order[a.col]-order[b.col]||a.id-b.id);
+    all.forEach(p=>frag.appendChild(render.els[p.id]));grid.appendChild(frag);render.sorted=st.sort}
+  for(const id in render.els){const h=!show.has(+id);if(render.els[id].hidden!==h)render.els[id].hidden=h}
+  let em=grid.querySelector('.empty');if(!list.length){if(!em){em=document.createElement('p');em.className='empty';grid.appendChild(em)}em.textContent=`No spell in the forest matches “${st.q}”. Try another name.`;em.hidden=false}else if(em)em.hidden=true;
   $('#count').textContent=`${list.length} ${list.length===1?'spell':'spells'}${st.col!=='All'?' in '+GROVE[st.col]:''}`;
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.col));
   document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mood));
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){st.col=b.dataset.c;render()}});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){st.mood=b.dataset.m;render()}});
-$('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
+let qT;$('#q').addEventListener('input',e=>{st.q=e.target.value;clearTimeout(qT);qT=setTimeout(render,140)});
 $('#sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{st.col=b.dataset.go;st.mood='All';render();$('#shop').scrollIntoView()}));
 
@@ -679,7 +692,7 @@ function flyFrom(img){if(RM||!img)return;const a=img.getBoundingClientRect(),cb=
   let t0=performance.now();const iv=setInterval(()=>{const r=f.getBoundingClientRect();const s=document.createElement('span');s.className='trail';s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';document.body.appendChild(s);
     s.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:`translate(${Math.random()*30-15}px,${Math.random()*30}px) scale(.2)`}],{duration:700}).onfinish=()=>s.remove();if(performance.now()-t0>900)clearInterval(iv)},40);
   anim.onfinish=()=>{f.remove();cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')}}
-function add(id,n=1,img){flyFrom(img);cart[id]=(cart[id]||0)+n;save();setTimeout(drawCart,RM?0:850);toast(`${itemOf(id).name} added to your basket`)}
+function add(id,n=1,img){flyFrom(img);cart[id]=(cart[id]||0)+n;save();setTimeout(drawCart,RM?0:420);toast(`${itemOf(id).name} added to your basket`)}
 function drawCart(){
   $('#cc').textContent=count();
   const ids=Object.keys(cart).filter(k=>cart[k]>0);
