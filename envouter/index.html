@@ -877,9 +877,9 @@ document.getElementById('timebar').addEventListener('click',e=>{const b=e.target
    const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);const nb=noiseBuf(ctx);
    const loop=(f)=>{const s=ctx.createBufferSource();s.buffer=nb;s.loop=true;s.start(0,Math.random()*3);return s};
    // wind: low-passed noise with slow gusts
-   {const s=loop(),lp=ctx.createBiquadFilter(),g=ctx.createGain();lp.type='lowpass';lp.frequency.value=500;lp.Q.value=.7;g.gain.value=.22;
-    const l1=ctx.createOscillator(),l1g=ctx.createGain();l1.frequency.value=.07;l1g.gain.value=.13;l1.connect(l1g);l1g.connect(g.gain);
-    const l2=ctx.createOscillator(),l2g=ctx.createGain();l2.frequency.value=.11;l2g.gain.value=260;l2.connect(l2g);l2g.connect(lp.frequency);
+   {const s=loop(),lp=ctx.createBiquadFilter(),g=ctx.createGain();lp.type='lowpass';lp.frequency.value=320;lp.Q.value=.4;g.gain.value=.07;
+    const l1=ctx.createOscillator(),l1g=ctx.createGain();l1.frequency.value=.045;l1g.gain.value=.03;l1.connect(l1g);l1g.connect(g.gain);
+    const l2=ctx.createOscillator(),l2g=ctx.createGain();l2.frequency.value=.06;l2g.gain.value=90;l2.connect(l2g);l2g.connect(lp.frequency);
     s.connect(lp);lp.connect(g);g.connect(master);l1.start();l2.start()}
    // distant stream: band-passed noise, steady and soft
    {const s=loop(),bp=ctx.createBiquadFilter(),g=ctx.createGain();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.6;g.gain.value=.035;s.connect(bp);bp.connect(g);g.connect(master)}
