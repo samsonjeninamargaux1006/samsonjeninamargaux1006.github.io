@@ -839,7 +839,7 @@ function openP(id){const p=P[id];let q=1;
   <div class="buy"><span class="price" style="font-size:30px">${peso(PRICE)}</span>
   <span class="qty"><button id="qd" aria-label="Less">−</button><output id="qv">1</output><button id="qi" aria-label="More">+</button></span></div>
   <button class="cta" id="madd" style="justify-content:center">Add to basket</button></div>`;
-  veil.classList.add('on');modal.classList.add('on');
+  veil.classList.add('on');modal.classList.add('on');window.whisperName&&window.whisperName(p.name);
   $('#mx').onclick=closeAll;$('#qd').onclick=()=>{q=Math.max(1,q-1);$('#qv').textContent=q};$('#qi').onclick=()=>{q++;$('#qv').textContent=q};
   $('#madd').onclick=()=>{add(id,q,modal.querySelector('.pic img'));closeAll()};$('#mx').focus();
 }
@@ -973,6 +973,14 @@ document.getElementById('timebar').addEventListener('click',e=>{const b=e.target
      const g2=ctx.createGain();g2.gain.value=.25;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(fxGain);o.start(t);o2.start(t);o.stop(t+.6);o2.stop(t+.6)})}
  document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('button,a,select,label,.chip,.tab,.tchip,[data-open]');if(!el||el.id==='sndb')return;setTimeout(sparkle,0)},true);
  document.addEventListener('change',e=>{if(e.target.matches('select'))sparkle()},true);
+ // French-accented murmur of the perfume name when a product opens (only while sounds are on)
+ let frVoice=null;const pickVoice=()=>{const vs=speechSynthesis.getVoices().filter(v=>/^fr(-|_|$)/i.test(v.lang));
+   frVoice=vs.find(v=>/fr-FR/i.test(v.lang)&&/female|amélie|amelie|audrey|aurelie|marie|julie|google français|denise|hortense/i.test(v.name))||vs.find(v=>/fr-FR/i.test(v.lang))||vs[0]||null};
+ if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+ window.whisperName=name=>{if(!on||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();
+   const u=new SpeechSynthesisUtterance(name.replace(/\bgenre\b/i,'').trim());u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=.72;u.pitch=.85;u.volume=.55;
+   if(master)master.gain.setTargetAtTime(.25,ctx.currentTime,.2);u.onend=u.onerror=()=>{if(on&&master)master.gain.setTargetAtTime(.55,ctx.currentTime,.8)};
+   setTimeout(()=>speechSynthesis.speak(u),250)}catch(e){}};
  btn.addEventListener('click',e=>{e.stopPropagation();on?stop(true):start()});
  // browsers only allow sound after a visitor interacts: begin on their first click / tap / key, unless they turned it off before
  const first=e=>{['pointerdown','keydown','touchstart'].forEach(t=>removeEventListener(t,first,true));if(e.target.closest&&e.target.closest('#sndb'))return;if(pref!=='off')start()};
