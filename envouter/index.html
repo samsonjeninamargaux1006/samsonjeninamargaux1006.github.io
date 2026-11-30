@@ -394,6 +394,18 @@ footer a{color:var(--gold)}
 .sndb .lb::after{content:" · off";color:var(--mute)}
 .sndb[aria-pressed=true] .lb::after{content:" · on";color:var(--gold)}
 @media(max-width:760px){.sndb .lb{display:none}.sndb{padding:14px}}
+
+/* magical product reveal */
+.burst{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:70}
+.modal.bloom{animation:bloom .75s cubic-bezier(.2,.9,.25,1.05) both}
+@keyframes bloom{0%{opacity:0;filter:blur(10px) brightness(1.4);transform:translate(calc(-50% + var(--ox,0px)),calc(-50% + var(--oy,0px))) scale(.18)}
+ 60%{opacity:1;filter:blur(0) brightness(1.08)}100%{opacity:1;filter:none;transform:translate(-50%,-50%) scale(1)}}
+.modal.bloom::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:20;
+ background:linear-gradient(105deg,transparent 30%,rgba(255,240,200,.0) 38%,rgba(255,236,190,.55) 48%,rgba(255,250,235,.85) 50%,rgba(255,236,190,.55) 52%,transparent 64%);
+ background-size:260% 100%;animation:sweep2 1.1s .25s ease-out both}
+@keyframes sweep2{from{background-position:130% 0}to{background-position:-60% 0}}
+.veil.on{animation:veilin .6s ease both}
+@keyframes veilin{from{backdrop-filter:blur(0);opacity:0}to{opacity:1}}
 /* live chat bubble: Messenger + Viber */
 .chatw{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .chatb{display:flex;align-items:center;gap:10px;padding:13px 20px 13px 16px;border:0;border-radius:999px;background:linear-gradient(180deg,#ecd49f,var(--fill));color:#2e2015;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(120,84,40,.3);transition:transform .25s,box-shadow .25s}
@@ -773,6 +785,24 @@ function accBars(p){if(!p.frag.length)return'';const hit=st.mood!=='All'?CAT[st.
   const lead=hit.length?(rank<0?`<p class="accnote">${esc(st.mood)} comes from this perfume's notes rather than its main accords, so it's a subtle touch.</p>`:`<p class="accnote"><b>${esc(st.mood)}</b> is ${rank===0?'the dominant accord':rank<3?'one of the strongest accords':rank<6?'a noticeable accord':'a lighter accord'} in this perfume.</p>`):'';
   return `<div class="accs"><h4>Main accords <small>Relative strength, based on Fragrantica</small></h4>${lead}
   ${p.frag.map((a,i)=>{const c=ACOL[a]||'#d6b066',w=STEP[i]||32,on=hit.includes(a);return `<div class="acc${on?' on':''}"><span class="abar" style="width:${w}%;background:${c};color:${lum(c)>.6?'#2e2015':'#fff'}">${esc(a)}</span><em>${w}%</em></div>`}).join('')}</div>`}
+
+// magical reveal when a product opens: the window blooms out of the clicked card, a light sweep crosses it and gold sparkles burst
+let lastPick=null;document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.card');if(c)lastPick=c.getBoundingClientRect()},true);
+function magicOpen(){if(RM)return;const r=lastPick,vw=innerWidth,vh=innerHeight;lastPick=null;
+  const cx=r?r.left+r.width/2:vw/2,cy=r?r.top+r.height/2:vh/2;
+  modal.style.setProperty('--ox',(cx-vw/2)+'px');modal.style.setProperty('--oy',(cy-vh/2)+'px');
+  modal.classList.remove('bloom');void modal.offsetWidth;modal.classList.add('bloom');
+  setTimeout(()=>modal.classList.remove('bloom'),1400);
+  // sparkle burst on a full-screen canvas
+  const cv=document.createElement('canvas');cv.className='burst';document.body.appendChild(cv);const d=Math.min(devicePixelRatio||1,2);cv.width=vw*d;cv.height=vh*d;const g=cv.getContext('2d');g.scale(d,d);
+  const parts=[];for(let i=0;i<130;i++){const a=Math.random()*6.283,sp=3+Math.random()*9;parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.2,r:.8+Math.random()*2.6,life:1,dec:.012+Math.random()*.018,star:Math.random()<.25,c:Math.random()<.6?'226,160,52':(Math.random()<.5?'255,206,110':'255,244,214')})}
+  const ring={r:10,a:.7};const t0=performance.now();
+  (function f(t){g.clearRect(0,0,vw,vh);
+    ring.r+=14;ring.a*=.92;if(ring.a>.02){g.strokeStyle=`rgba(226,170,70,${ring.a})`;g.lineWidth=3;g.shadowColor='rgba(255,200,100,.8)';g.shadowBlur=12;g.beginPath();g.arc(cx,cy,ring.r,0,6.283);g.stroke()}
+    let alive=0;for(const p of parts){if(p.life<=0)continue;alive++;p.vx*=.95;p.vy=p.vy*.95+.06;p.x+=p.vx;p.y+=p.vy;p.life-=p.dec;const al=Math.max(p.life,0);
+      if(p.star){g.save();g.translate(p.x,p.y);g.rotate(t/300);g.fillStyle=`rgba(${p.c},${al})`;g.beginPath();for(let k=0;k<4;k++){g.rotate(1.5708);g.moveTo(0,0);g.quadraticCurveTo(p.r*.6,p.r*.6,0,p.r*3.2)}g.fill();g.restore()}
+      else{const gr=g.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3);gr.addColorStop(0,`rgba(${p.c},${al})`);gr.addColorStop(1,`rgba(${p.c},0)`);g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,p.r*3,0,6.283);g.fill()}}
+    if(alive&&t-t0<2200)requestAnimationFrame(f);else cv.remove()})(t0);}
 function openP(id){const p=P[id];let q=1;
   modal.style.setProperty('--c',MOOD[p.mood]);
   modal.innerHTML=`<button class="x" id="mx" aria-label="Close">×</button>
@@ -787,7 +817,7 @@ function openP(id){const p=P[id];let q=1;
   <div class="buy"><span class="price" style="font-size:30px">${peso(PRICE)}</span>
   <span class="qty"><button id="qd" aria-label="Less">−</button><output id="qv">1</output><button id="qi" aria-label="More">+</button></span></div>
   <button class="cta" id="madd" style="justify-content:center">Add to basket</button></div>`;
-  veil.classList.add('on');modal.classList.add('on');
+  veil.classList.add('on');modal.classList.add('on');magicOpen();
   $('#mx').onclick=closeAll;$('#qd').onclick=()=>{q=Math.max(1,q-1);$('#qv').textContent=q};$('#qi').onclick=()=>{q++;$('#qv').textContent=q};
   $('#madd').onclick=()=>{add(id,q,modal.querySelector('.pic img'));closeAll()};$('#mx').focus();
 }
