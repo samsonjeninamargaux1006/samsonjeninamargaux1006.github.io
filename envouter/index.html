@@ -320,6 +320,19 @@ footer a{color:#e2c482}
 @media(max-width:900px){.dd{position:static;flex:none}header{position:sticky}.ddm{position:fixed;top:auto;left:12px;right:12px;margin-top:8px;min-width:0}.dd.open .ddm{top:var(--ddtop,110px)}}
 
 .bulk{padding:14px 18px;border-left:3px solid var(--gold);background:var(--moss);border-radius:0 12px 12px 0;font-size:17px}
+
+/* accord bars */
+.accs{margin:10px 0 2px}
+.modal .pic.lit{position:relative}
+@media(min-width:761px){.modal .pic.lit{position:sticky;top:0;align-self:start;height:min(90vh,100%);max-height:90vh}}
+.accs h4{font:400 19px Marcellus,serif;margin:0 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.accs h4 small{font:italic 13px 'EB Garamond',serif;color:var(--mute)}
+.accnote{margin:0 0 10px;font-size:15px;color:var(--ink);background:var(--moss);padding:8px 12px;border-radius:10px}
+.acc{display:flex;align-items:center;gap:10px;margin:5px 0}
+.acc .abar{display:block;padding:4px 10px;border-radius:8px;font-size:14px;text-transform:lowercase;white-space:nowrap;box-shadow:inset 0 -1px 0 rgba(0,0,0,.08);transition:transform .2s}
+.acc em{font-style:normal;font-size:13px;color:var(--mute);min-width:34px}
+.acc.on .abar{outline:2px solid var(--gold);outline-offset:2px;font-weight:600}
+.acc.on em{color:var(--gold);font-weight:600}
 /* live chat bubble: Messenger + Viber */
 .chatw{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .chatb{display:flex;align-items:center;gap:10px;padding:13px 20px 13px 16px;border:0;border-radius:999px;background:linear-gradient(180deg,#ecd49f,var(--fill));color:#2e2015;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(120,84,40,.3);transition:transform .25s,box-shadow .25s}
@@ -543,7 +556,7 @@ function itemOf(k){k=String(k);if(k.startsWith('tote:')){const[,t,v]=k.split(':'
   const p=P[k];return{name:p.name,sub:`${p.col} · 50 ml`,price:PRICE,img:'bottle.png'}}
 const MOOD={Fresh:'#b9e29a',Aquatic:'#7fc8d8',Green:'#8fc77a',Floral:'#e7a3c0',Fruity:'#f0a868',Spicy:'#e0704f',Woody:'#b88a5a',Leather:'#a06e4c',Amber:'#e6b25a',Gourmand:'#d49a6a',Oud:'#a46fb0',Musky:'#d9cfe6',Powdery:'#c9b6e0'};
 const GROVE={Homme:'The Oak Grove',Femme:'The Rose Glade',Tous:'The Moonlit Clearing'};
-const P=window.PERFUMES.map((p,i)=>({id:i,col:p[0],name:p[1],mood:p[2],notes:p[3],desc:p[4],acc:p[5]||[p[2]]}));
+const P=window.PERFUMES.map((p,i)=>({id:i,col:p[0],name:p[1],mood:p[2],notes:p[3],desc:p[4],acc:p[5]||[p[2]],frag:p[6]||[]}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 let st={col:'All',mood:'All',q:'',sort:'grove'};
@@ -696,6 +709,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&co.classList.contai
 
 // product modal
 const LABEL=['Opening','Heart','Trail'];
+
+// Fragrantica-style main accord bars (relative strength, strongest = 100%)
+const ACOL={'citrus':'#e8df3c','fresh':'#a6e0d8','ozonic':'#9ed7e8','aquatic':'#5fc0dc','marine':'#3fa7c8','salty':'#b9d6dc','green':'#5aa83b','aromatic':'#4f9d8b','herbal':'#86a85a','mossy':'#7c8f43','lavender':'#a98ad8','floral':'#f27bb0','white floral':'#f3e6ee','rose':'#f05a8a','iris':'#b6a4d4','violet':'#9b7fd0','tuberose':'#f5d6e0','fruity':'#f5784a','tropical':'#f6b331','cherry':'#c2253a','coconut':'#f4efe6','fresh spicy':'#8cc63f','warm spicy':'#d4432c','soft spicy':'#e6956b','cinnamon':'#b55a2a','woody':'#8a5a2b','patchouli':'#7a6a3b','smoky':'#8a8580','earthy':'#6e5a3e','leather':'#6d3c1e','tobacco':'#9a6a3a','animalic':'#8b5e3c','amber':'#cf8a2c','balsamic':'#a46a3c','honey':'#e8a923','vanilla':'#ffecb0','sweet':'#ee5f80','caramel':'#c98030','chocolate':'#5a3220','cacao':'#6b3d24','coffee':'#5b3a26','rum':'#a3541e','almond':'#e9d3ad','nutty':'#b98a55','oud':'#4b3523','musky':'#e3d9e6','powdery':'#eedcd0','aldehydic':'#dfe7ee','metallic':'#a7adb3'};
+const CAT={Fresh:['citrus','fresh','ozonic','aldehydic','metallic'],Aquatic:['aquatic','marine','salty','ozonic'],Green:['green','aromatic','herbal','mossy','lavender'],Floral:['floral','white floral','rose','iris','violet','tuberose'],Fruity:['fruity','tropical','cherry','coconut'],Spicy:['warm spicy','fresh spicy','soft spicy','cinnamon'],Woody:['woody','patchouli','smoky','earthy'],Leather:['leather','tobacco'],Amber:['amber','balsamic','honey'],Gourmand:['vanilla','sweet','caramel','chocolate','cacao','coffee','rum','almond','nutty','honey'],Oud:['oud'],Musky:['musky','animalic'],Powdery:['powdery','iris','violet']};
+const STEP=[100,88,78,70,63,57,52,47,43,40,37,34];
+const lum=h=>{const n=parseInt(h.slice(1),16);return(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255};
+function accBars(p){if(!p.frag.length)return'';const hit=st.mood!=='All'?CAT[st.mood]||[]:[];
+  const rank=p.frag.findIndex(a=>hit.includes(a));
+  const lead=hit.length?(rank<0?`<p class="accnote">${esc(st.mood)} comes from this perfume's notes rather than its main accords, so it's a subtle touch.</p>`:`<p class="accnote"><b>${esc(st.mood)}</b> is ${rank===0?'the dominant accord':rank<3?'one of the strongest accords':rank<6?'a noticeable accord':'a lighter accord'} in this perfume.</p>`):'';
+  return `<div class="accs"><h4>Main accords <small>Relative strength, based on Fragrantica</small></h4>${lead}
+  ${p.frag.map((a,i)=>{const c=ACOL[a]||'#d6b066',w=STEP[i]||32,on=hit.includes(a);return `<div class="acc${on?' on':''}"><span class="abar" style="width:${w}%;background:${c};color:${lum(c)>.6?'#2e2015':'#fff'}">${esc(a)}</span><em>${w}%</em></div>`}).join('')}</div>`}
 function openP(id){const p=P[id];let q=1;
   modal.style.setProperty('--c',MOOD[p.mood]);
   modal.innerHTML=`<button class="x" id="mx" aria-label="Close">×</button>
@@ -704,6 +728,7 @@ function openP(id){const p=P[id];let q=1;
   <h2 id="mName">${esc(p.name)} <em style="font:italic 20px 'EB Garamond';color:var(--mute)">genre</em></h2>
   <p class="spell">${esc(p.desc)}</p>
   <ul class="notes">${p.notes.map((n,i)=>`<li><span>${p.notes.length===1?'Accord':LABEL[i]}</span>${esc(n)}</li>`).join('')}</ul>
+  ${accBars(p)}
   <p class="spec">Extrait de parfum · Natural spray · 50 ml / 1.69 fl oz</p>
   <div class="buy"><span class="price" style="font-size:30px">${peso(PRICE)}</span>
   <span class="qty"><button id="qd" aria-label="Less">−</button><output id="qv">1</output><button id="qi" aria-label="More">+</button></span></div>
