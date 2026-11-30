@@ -301,13 +301,26 @@ footer a{color:#e2c482}
 .tsel select{flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
 .tsel.need select{border-color:#d9826b;box-shadow:0 0 0 3px rgba(217,130,107,.18)}
 @media(max-width:760px){.tpic{height:340px}}
+
+/* Collections dropdown */
+.dd{position:relative}
+.dd .car{font-size:12px;display:inline-block;transition:transform .25s}
+.dd:hover .car,.dd.open .car,.dd:focus-within .car{transform:rotate(180deg)}
+.ddm{position:absolute;top:calc(100% + 12px);left:-18px;min-width:230px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(70,45,20,.16);padding:8px;display:grid;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s;z-index:60}
+.ddm::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.dd:hover .ddm,.dd.open .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;transform:none}
+.ddm a{display:block;padding:10px 12px;border-radius:10px;font-size:16px}
+.ddm a small{display:block;font-size:13px;color:var(--mute);font-style:italic}
+.ddm a:hover{background:var(--moss);color:var(--gold)}
+.ddsep{height:1px;background:var(--line);margin:6px 8px}
+@media(max-width:900px){.dd{position:static;flex:none}header{position:sticky}.ddm{position:fixed;top:auto;left:12px;right:12px;margin-top:8px;min-width:0}.dd.open .ddm{top:var(--ddtop,110px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fly{display:none}}
 </style>
 </head>
 <body>
 <header>
   <a href="#top" aria-label="Envoûter home"><img src="logo_gold.png" alt="Envoûter"></a>
-  <nav id="nav"><a href="#shop" data-v="home">Shop</a><a href="#groves" data-v="home">Collections</a><a href="#totes" data-v="home">Totes</a><a href="#about" data-v="about">About</a><a href="#faqs" data-v="faqs">FAQs</a><a href="#contact" data-v="contact">Contact us</a></nav>
+  <nav id="nav"><a href="#shop" data-v="home">Shop</a><div class="dd"><a href="#groves" data-v="home" class="ddt" aria-haspopup="true" aria-expanded="false">Collections <span class="car" aria-hidden="true">▾</span></a><div class="ddm" role="menu"><a role="menuitem" href="#shop" data-v="home" data-col="Homme">Homme <small>The Oak Grove</small></a><a role="menuitem" href="#shop" data-v="home" data-col="Femme">Femme <small>The Rose Glade</small></a><a role="menuitem" href="#shop" data-v="home" data-col="Tous">Tous <small>The Moonlit Clearing</small></a><span class="ddsep"></span><a role="menuitem" href="#totes" data-v="home">Totes <small>Canvas tote bags</small></a></div></div><a href="#about" data-v="about">About</a><a href="#faqs" data-v="faqs">FAQs</a><a href="#contact" data-v="contact">Contact us</a></nav>
   <button class="cartbtn" id="openCart" aria-label="Open cart">Cart <b id="cc">0</b></button>
 </header>
 
@@ -701,10 +714,17 @@ $('#cf').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 const VIEWS=['about','faqs','contact'];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';
   document.getElementById('v-home').hidden=v!=='home';VIEWS.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
-  document.querySelectorAll('#nav a').forEach(a=>{const cur=v==='home'?a.getAttribute('href')==='#'+(h||'shop')&&h:a.dataset.v===v;cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.querySelectorAll('#nav > a,#nav .ddt').forEach(a=>{const cur=v==='home'?(a.classList.contains('ddt')?['groves','totes'].includes(h):a.getAttribute('href')==='#'+(h||'shop')&&h):a.dataset.v===v;cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   if(v!=='home')window.scrollTo(0,0);else if(h){const t=document.getElementById(h);if(t)t.scrollIntoView()}
   document.title=v==='home'?'Envoûter — Enchanted Extraits':'Envoûter — '+{about:'About',faqs:'FAQs',contact:'Contact us'}[v]}
 window.addEventListener('hashchange',route);route();
+// Collections dropdown: grove links filter the shop; tap toggles on touch screens
+{const dd=document.querySelector('.dd'),t=dd.querySelector('.ddt');
+ t.addEventListener('click',e=>{if(matchMedia('(hover: none)').matches&&!dd.classList.contains('open')){e.preventDefault();dd.style.setProperty('--ddtop',Math.round(document.querySelector('header').getBoundingClientRect().bottom)+'px');dd.classList.add('open');t.setAttribute('aria-expanded','true')}});
+ document.addEventListener('click',e=>{if(!dd.contains(e.target)){dd.classList.remove('open');t.setAttribute('aria-expanded','false')}});
+ dd.querySelectorAll('[data-col]').forEach(a=>a.addEventListener('click',()=>{st.col=a.dataset.col;render();dd.classList.remove('open');setTimeout(()=>document.getElementById('shop').scrollIntoView({behavior:RM?'auto':'smooth'}),60)}));
+ dd.querySelectorAll('.ddm a').forEach(a=>a.addEventListener('click',()=>{dd.classList.remove('open');t.blur();a.blur()}));}
+
 // totes: option dropdowns swap the photo; add to basket per option
 document.querySelectorAll('.tcard').forEach(card=>{const t=card.dataset.tote,T=TOTES[t],sel=card.querySelector('select'),img=card.querySelector('.tpic img'),lab=card.querySelector('.tsel');
   sel.addEventListener('change',()=>{lab.classList.remove('need');const src=sel.value?T.img(sel.value):T.thumb;img.classList.add('swap');setTimeout(()=>{img.classList.toggle('fit',t==='tri'&&!!sel.value);img.src=src;img.onload=()=>img.classList.remove('swap')},180)});
