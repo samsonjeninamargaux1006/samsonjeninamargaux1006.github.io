@@ -383,6 +383,17 @@ footer a{color:var(--gold)}
 @keyframes shadowp{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.88);opacity:.75}}
 @media(max-width:900px){.fl-veil{background:linear-gradient(180deg,rgba(247,240,226,.1) 0%,rgba(247,240,226,.2) 40%,rgba(247,240,226,.86) 62%,var(--bg) 100%)}.kb{background-position:46% 30%}}
 @media(prefers-reduced-motion:reduce){.kb,.fl-rays i,.fl-haze{animation:none}}
+
+/* forest ambience toggle */
+.sndb{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,250,241,.92);backdrop-filter:blur(6px);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;box-shadow:0 8px 22px rgba(120,84,40,.18)}
+.sndb .ic{display:flex;align-items:flex-end;gap:2px;height:16px}
+.sndb .ic i{width:3px;height:4px;border-radius:2px;background:var(--gold);transition:height .3s}
+.sndb[aria-pressed=true] .ic i{animation:eq 1.1s ease-in-out infinite}
+.sndb[aria-pressed=true] .ic i:nth-child(2){animation-delay:-.3s}.sndb[aria-pressed=true] .ic i:nth-child(3){animation-delay:-.6s}.sndb[aria-pressed=true] .ic i:nth-child(4){animation-delay:-.9s}
+@keyframes eq{0%,100%{height:4px}50%{height:15px}}
+.sndb .lb::after{content:" · off";color:var(--mute)}
+.sndb[aria-pressed=true] .lb::after{content:" · on";color:var(--gold)}
+@media(max-width:760px){.sndb .lb{display:none}.sndb{padding:14px}}
 /* live chat bubble: Messenger + Viber */
 .chatw{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .chatb{display:flex;align-items:center;gap:10px;padding:13px 20px 13px 16px;border:0;border-radius:999px;background:linear-gradient(180deg,#ecd49f,var(--fill));color:#2e2015;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(120,84,40,.3);transition:transform .25s,box-shadow .25s}
@@ -575,6 +586,7 @@ footer a{color:var(--gold)}
 <div class="toast" id="toast" role="status"></div>
 
 
+<button class="sndb" id="sndb" aria-pressed="false" title="Forest sounds"><span class="ic" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lb">Forest sounds</span></button>
 <div class="chatw" id="chatw">
   <div class="chatm" id="chatm" role="menu" aria-label="Chat with Envoûter">
     <p>Chat with Sam &amp; Cici</p>
@@ -856,6 +868,50 @@ document.getElementById('timebar').addEventListener('click',e=>{const b=e.target
    hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
      layers.forEach(l=>{const d=+l.dataset.depth;l.style.transform=`translate(${-x*d}px,${-y*d}px)`})});
    hero.addEventListener('mouseleave',()=>layers.forEach(l=>l.style.transform=''));}}}
+
+// Forest ambience, synthesised live: wind gusts, rustling leaves, birdsong, a distant stream.
+{const btn=document.getElementById('sndb');let ctx=null,master=null,on=false,timers=[];
+ let pref=null;try{pref=localStorage.getItem('env-sound')}catch(e){}
+ const noiseBuf=c=>{const b=c.createBuffer(1,c.sampleRate*4,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+0.02*w)/1.02;d[i]=l*3.5+w*0.15}return b};
+ function build(){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0;
+   const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);const nb=noiseBuf(ctx);
+   const loop=(f)=>{const s=ctx.createBufferSource();s.buffer=nb;s.loop=true;s.start(0,Math.random()*3);return s};
+   // wind: low-passed noise with slow gusts
+   {const s=loop(),lp=ctx.createBiquadFilter(),g=ctx.createGain();lp.type='lowpass';lp.frequency.value=500;lp.Q.value=.7;g.gain.value=.22;
+    const l1=ctx.createOscillator(),l1g=ctx.createGain();l1.frequency.value=.07;l1g.gain.value=.13;l1.connect(l1g);l1g.connect(g.gain);
+    const l2=ctx.createOscillator(),l2g=ctx.createGain();l2.frequency.value=.11;l2g.gain.value=260;l2.connect(l2g);l2g.connect(lp.frequency);
+    s.connect(lp);lp.connect(g);g.connect(master);l1.start();l2.start()}
+   // distant stream: band-passed noise, steady and soft
+   {const s=loop(),bp=ctx.createBiquadFilter(),g=ctx.createGain();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.6;g.gain.value=.035;s.connect(bp);bp.connect(g);g.connect(master)}
+   // leaves: short high-passed noise rustles timed with gusts
+   const rustle=()=>{if(!on)return;const t=ctx.currentTime,s=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),g=ctx.createGain(),pn=ctx.createStereoPanner?ctx.createStereoPanner():null;
+     s.buffer=nb;hp.type='highpass';hp.frequency.value=2500+Math.random()*2500;const dur=.6+Math.random()*1.6,pk=.05+Math.random()*.07;
+     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+dur*.35);g.gain.linearRampToValueAtTime(0,t+dur);
+     s.connect(hp);hp.connect(g);if(pn){pn.pan.value=Math.random()*1.6-.8;g.connect(pn);pn.connect(master)}else g.connect(master);
+     s.start(t,Math.random()*3,dur);timers.push(setTimeout(rustle,900+Math.random()*3200))};
+   // birds: little FM chirp phrases from random directions
+   const chirp=(t,f0,f1,dur,vol,pan)=>{const o=ctx.createOscillator(),g=ctx.createGain(),m=ctx.createOscillator(),mg=ctx.createGain(),pn=ctx.createStereoPanner?ctx.createStereoPanner():null;
+     o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);m.frequency.value=30+Math.random()*40;mg.gain.value=f0*.04;m.connect(mg);mg.connect(o.frequency);
+     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0005,t+dur);
+     o.connect(g);if(pn){pn.pan.value=pan;g.connect(pn);pn.connect(master)}else g.connect(master);o.start(t);m.start(t);o.stop(t+dur+.05);m.stop(t+dur+.05)};
+   const SONGS=[ // different birds
+     (t,p)=>{for(let i=0;i<3;i++)chirp(t+i*.16,3600,4800,.09,.05,p)},
+     (t,p)=>{chirp(t,2600,3900,.14,.05,p);chirp(t+.22,3900,2400,.22,.045,p)},
+     (t,p)=>{const n=4+Math.floor(Math.random()*4);for(let i=0;i<n;i++)chirp(t+i*.075,5200-i*120,4300-i*120,.05,.035,p)},
+     (t,p)=>{chirp(t,2100,2900,.3,.035,p);chirp(t+.45,2100,2900,.3,.03,p)}];
+   const bird=()=>{if(!on)return;const t=ctx.currentTime+.05,p=Math.random()*1.6-.8;SONGS[Math.floor(Math.random()*SONGS.length)](t,p);
+     if(Math.random()<.35)setTimeout(()=>on&&SONGS[Math.floor(Math.random()*SONGS.length)](ctx.currentTime+.05,p),500+Math.random()*700);
+     timers.push(setTimeout(bird,2200+Math.random()*5200))};
+   build.rustle=rustle;build.bird=bird}
+ function start(){if(on)return;if(!ctx)build();ctx.resume();on=true;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.9,ctx.currentTime,1.2);
+   build.rustle();timers.push(setTimeout(build.bird,1200));btn.setAttribute('aria-pressed','true');try{localStorage.setItem('env-sound','on')}catch(e){}}
+ function stop(save){if(!on)return;on=false;timers.forEach(clearTimeout);timers=[];master.gain.setTargetAtTime(0,ctx.currentTime,.35);setTimeout(()=>{if(!on)ctx.suspend()},1500);
+   btn.setAttribute('aria-pressed','false');if(save)try{localStorage.setItem('env-sound','off')}catch(e){}}
+ btn.addEventListener('click',e=>{e.stopPropagation();on?stop(true):start()});
+ // browsers only allow sound after a visitor interacts: begin on their first click / tap / key, unless they turned it off before
+ const first=e=>{['pointerdown','keydown','touchstart'].forEach(t=>removeEventListener(t,first,true));if(e.target.closest&&e.target.closest('#sndb'))return;if(pref!=='off')start()};
+ ['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,first,true));
+ document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()});}
 
 // totes: option dropdowns swap the photo; add to basket per option
 document.querySelectorAll('.tcard').forEach(card=>{const t=card.dataset.tote,T=TOTES[t],sel=card.querySelector('select'),img=card.querySelector('.tpic img'),lab=card.querySelector('.tsel');
