@@ -394,6 +394,16 @@ footer a{color:var(--gold)}
 .sndb .lb::after{content:" · off";color:var(--mute)}
 .sndb[aria-pressed=true] .lb::after{content:" · on";color:var(--gold)}
 @media(max-width:760px){.sndb .lb{display:none}.sndb{padding:14px}}
+
+/* install-app banner */
+.appbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:12px;width:min(560px,calc(100vw - 24px));padding:12px 14px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 16px 40px rgba(70,45,20,.22);animation:appin .5s cubic-bezier(.2,.9,.3,1.1) both}
+.appbar[hidden],.appbar [hidden]{display:none!important}
+.appbar img{border-radius:12px;flex:none}
+.appbar div{flex:1;min-width:0;font-size:15px;line-height:1.3}.appbar b{display:block;font:400 17px Marcellus,serif}.appbar span{color:var(--mute)}
+.appbar .cta{padding:10px 18px;font-size:15px;flex:none}
+.appx{border:0;background:none;font-size:22px;color:var(--mute);cursor:pointer;padding:4px 6px}
+@keyframes appin{from{opacity:0;transform:translate(-50%,30px)}to{opacity:1;transform:translateX(-50%)}}
+@media(display-mode:standalone){#getapp{display:none}}
 /* live chat bubble: Messenger + Viber */
 .chatw{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .chatb{display:flex;align-items:center;gap:10px;padding:13px 20px 13px 16px;border:0;border-radius:999px;background:linear-gradient(180deg,#ecd49f,var(--fill));color:#2e2015;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(120,84,40,.3);transition:transform .25s,box-shadow .25s}
@@ -411,6 +421,14 @@ footer a{color:var(--gold)}
 @media(max-width:760px){.chatb span{display:none}.chatb{padding:15px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fly{display:none}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f7f0e2">
+<link rel="icon" type="image/png" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Envoûter">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <header>
@@ -569,7 +587,7 @@ footer a{color:var(--gold)}
 </main>
 
 <footer>
-  <img src="logo_black.png" alt="Envoûter"><br><nav class="flinks"><a href="#shop">Shop</a><a href="#totes">Totes</a><a href="#caps">Caps</a><a href="#about">About</a><a href="#faqs">FAQs</a><a href="#contact">Contact us</a><a href="#ritual">Care &amp; ritual</a></nav>
+  <img src="logo_black.png" alt="Envoûter"><br><nav class="flinks"><a href="#" id="getapp">Get the app</a><a href="#shop">Shop</a><a href="#totes">Totes</a><a href="#caps">Caps</a><a href="#about">About</a><a href="#faqs">FAQs</a><a href="#contact">Contact us</a><a href="#ritual">Care &amp; ritual</a></nav>
   Extrait de parfum · Natural spray · Vaporisateur · 50 ml / 1.69 fl oz<br>
   <span style="display:block;font:17px Marcellus,serif;color:#1d1510;letter-spacing:.08em;margin:4px 0 8px">www.envouter.com</span>
   <span style="font-size:14px">Mock storefront for preview — no real orders or payments are taken.</span>
@@ -587,6 +605,11 @@ footer a{color:var(--gold)}
 
 
 <button class="sndb" id="sndb" aria-pressed="false" title="Forest sounds"><span class="ic" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lb">Forest sounds</span></button>
+<div class="appbar" id="appbar" hidden role="dialog" aria-label="Install the Envoûter app">
+  <img src="icons/icon-192.png" alt="" width="48" height="48">
+  <div><b>Get the Envoûter app</b><span id="apptxt">Add it to your home screen for one-tap shopping.</span></div>
+  <button class="cta" id="appgo">Install</button><button class="appx" id="appx" aria-label="Not now">×</button>
+</div>
 <div class="chatw" id="chatw">
   <div class="chatm" id="chatm" role="menu" aria-label="Chat with Envoûter">
     <p>Chat with Sam &amp; Cici</p>
@@ -923,6 +946,23 @@ document.getElementById('timebar').addEventListener('click',e=>{const b=e.target
  const first=e=>{['pointerdown','keydown','touchstart'].forEach(t=>removeEventListener(t,first,true));if(e.target.closest&&e.target.closest('#sndb'))return;if(pref!=='off')start()};
  ['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,first,true));
  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()});}
+
+// installable app: offline support + "Get the app" prompt
+{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const bar=document.getElementById('appbar'),go=document.getElementById('appgo'),txt=document.getElementById('apptxt');let ev=null;
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+ let dismissed=false;try{dismissed=localStorage.getItem('env-app')==='no'}catch(e){}
+ const show=()=>{if(standalone)return;bar.hidden=false};
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!dismissed)setTimeout(show,6000)});
+ if(ios&&!standalone&&!dismissed)setTimeout(()=>{txt.innerHTML='Tap <b style="display:inline;font:inherit;font-weight:600">Share ⬆︎</b> then <b style="display:inline;font:inherit;font-weight:600">Add to Home Screen</b>.';go.hidden=true;show()},8000);
+ go.addEventListener('click',async()=>{if(!ev)return;ev.prompt();const r=await ev.userChoice;ev=null;bar.hidden=true;if(r.outcome==='accepted')toast('Envoûter is on your home screen ✨')});
+ document.getElementById('appx').addEventListener('click',()=>{bar.hidden=true;try{localStorage.setItem('env-app','no')}catch(e){}});
+ document.getElementById('getapp').addEventListener('click',e=>{e.preventDefault();if(standalone)return toast('You are already in the app ✨');
+   if(ev){go.hidden=false;show();return}
+   if(ios){txt.innerHTML='Tap <b style="display:inline;font:inherit;font-weight:600">Share ⬆︎</b> then <b style="display:inline;font:inherit;font-weight:600">Add to Home Screen</b>.';go.hidden=true;show();return}
+   txt.textContent='Open your browser menu (⋮) and choose "Install app" or "Add to Home screen".';go.hidden=true;show()});
+ addEventListener('appinstalled',()=>{bar.hidden=true});}
 
 // totes: option dropdowns swap the photo; add to basket per option
 document.querySelectorAll('.tcard').forEach(card=>{const t=card.dataset.tote,T=TOTES[t],sel=card.querySelector('select'),img=card.querySelector('.tpic img'),lab=card.querySelector('.tsel');
