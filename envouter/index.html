@@ -393,15 +393,6 @@ footer a{color:#e2c482}
         <div class="buy"><span class="price">₱290</span><button class="add tadd">Add to basket</button></div>
       </div>
     </article>
-    <article class="card tcard" data-tote="tri">
-      <div class="pic tpic"><span class="tglow"></span><img src="totes/tri-both.jpg" alt="Two tricolor Envoûter totes" loading="lazy"><span class="tag">Tricolor</span></div>
-      <div class="body">
-        <h3>Tricolor Tote</h3>
-        <p class="tease">Olive, caramel and sand canvas pieced together, finished with the Envoûter woven label.</p>
-        <label class="tsel"><span>Style</span><select aria-label="Style"><option value="">Choose a style</option><option>Vertical</option><option>Horizontal</option></select></label>
-        <div class="buy"><span class="price">₱375</span><button class="add tadd">Add to basket</button></div>
-      </div>
-    </article>
   </div>
 </div></section>
 
@@ -748,7 +739,7 @@ document.querySelectorAll('.tcard').forEach(card=>{const t=card.dataset.tote,T=T
   sel.addEventListener('change',()=>{lab.classList.remove('need');const src=sel.value?T.img(sel.value):T.thumb;img.classList.add('swap');setTimeout(()=>{img.classList.toggle('fit',t==='tri'&&!!sel.value);img.src=src;img.onload=()=>img.classList.remove('swap')},180)});
   card.querySelector('.tadd').addEventListener('click',()=>{if(!sel.value){lab.classList.add('need');sel.focus();toast(t==='tri'?'Choose a style first':'Choose a colour first');return}add(`tote:${t}:${sel.value}`,1,img)});});
 // drop cart entries that no longer exist
-Object.keys(cart).forEach(k=>{try{itemOf(k)}catch(e){delete cart[k]}});
+Object.keys(cart).forEach(k=>{if(String(k).startsWith('tote:tri:'))delete cart[k];try{itemOf(k)}catch(e){delete cart[k]}});save();
 
 }
 
