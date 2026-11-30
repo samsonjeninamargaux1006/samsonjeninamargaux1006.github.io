@@ -260,7 +260,7 @@ footer a{color:#e2c482}
 .modal .pic .inner{height:320px;bottom:40px}
 .modal .pic .back{background:radial-gradient(ellipse 40% 42% at 50% 58%,rgba(255,188,98,.6),rgba(222,146,62,.2) 55%,transparent 78%)}
 .stage .bwrap{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);width:clamp(150px,18vw,230px);animation:float 7s ease-in-out infinite;z-index:2}
-.stage .bwrap .bottle{position:relative;left:auto;bottom:auto;transform:none;width:100%;display:block;animation:none}
+.stage .bwrap .bottle{position:relative;left:auto;bottom:auto;transform:none;width:100%;display:block;animation:none;z-index:1}
 .stage .bwrap .inner{left:0;bottom:0;top:0;height:100%;width:100%;aspect-ratio:auto;transform:none}
 .stage .back{background:radial-gradient(ellipse 36% 38% at 50% 58%,rgba(242,160,70,.75),rgba(222,140,55,.3) 50%,transparent 76%)}
 .stage .bwrap .inner{background:radial-gradient(ellipse 50% 34% at 50% 72%,rgba(255,200,115,.9),transparent 78%)}
@@ -353,6 +353,36 @@ footer a{color:#e2c482}
 .ww span{min-width:86px;color:var(--mute)}
 .ww i{font-style:normal;padding:2px 10px;border-radius:999px}
 .wd i{background:#fbefcf;color:#8a5a0c}.wn i{background:#e3e2f1;color:#3d3f78}
+
+/* enchanted forest cover */
+.hero{background:#efe2c6}
+.forest{position:absolute;inset:0;overflow:hidden;z-index:0}
+.fl{position:absolute;inset:-4%;will-change:transform;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.kb{position:absolute;inset:0;background:url(forest.jpg) 48% 40%/cover no-repeat;animation:kb 38s ease-in-out infinite alternate;filter:saturate(1.12) contrast(1.06)}
+@keyframes kb{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.13) translate(-1.6%,-1.2%)}}
+.fl-rays{mix-blend-mode:screen;pointer-events:none}
+.fl-rays i{position:absolute;top:-20%;left:44%;width:9%;height:140%;background:linear-gradient(180deg,rgba(255,240,205,.0),rgba(255,236,190,.55) 30%,rgba(255,226,170,.12) 75%,transparent);filter:blur(14px);transform-origin:50% 0;opacity:.55;animation:ray 9s ease-in-out infinite}
+.fl-rays i:nth-child(1){transform:rotate(18deg);left:40%;width:7%;animation-delay:-1s}
+.fl-rays i:nth-child(2){transform:rotate(9deg);left:45%;width:11%;animation-delay:-3s}
+.fl-rays i:nth-child(3){transform:rotate(-2deg);left:48%;width:6%;animation-delay:-5s}
+.fl-rays i:nth-child(4){transform:rotate(-12deg);left:50%;width:10%;animation-delay:-2s}
+.fl-rays i:nth-child(5){transform:rotate(-22deg);left:52%;width:7%;animation-delay:-6s}
+@keyframes ray{0%,100%{opacity:.25}50%{opacity:.7}}
+.fl-haze{inset:0;background:radial-gradient(ellipse 30% 30% at 47% 30%,rgba(255,246,220,.32),transparent 70%);animation:haze 12s ease-in-out infinite alternate;pointer-events:none}
+@keyframes haze{from{opacity:.75}to{opacity:1}}
+.fl-motes{inset:0;width:100%;height:100%;pointer-events:none}
+.fl-veil{inset:0;pointer-events:none;background:
+ linear-gradient(90deg,rgba(247,240,226,.9) 0%,rgba(247,240,226,.66) 26%,rgba(247,240,226,.12) 46%,rgba(247,240,226,0) 58%),
+ linear-gradient(180deg,rgba(247,240,226,.25) 0%,transparent 14%,transparent 80%,rgba(247,240,226,.7) 94%,var(--bg) 100%),
+ radial-gradient(ellipse 120% 100% at 50% 50%,transparent 60%,rgba(60,40,20,.22) 100%)}
+.hero .copy,.hero .stage{z-index:2}
+.hero .stage{background:radial-gradient(ellipse 34% 6% at 50% 84%,rgba(60,40,15,.35) 0,transparent 100%)!important}
+.stage .bottle{filter:drop-shadow(0 30px 26px rgba(40,25,10,.45)) drop-shadow(0 0 50px rgba(255,236,190,.65))}
+.hero h1{text-shadow:0 1px 24px rgba(247,240,226,.9)}
+.stage .bwrap::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-6%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(30,18,6,.8),rgba(30,18,6,.4) 50%,transparent);filter:blur(3px);z-index:0;animation:shadowp 7s ease-in-out infinite}
+@keyframes shadowp{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.88);opacity:.75}}
+@media(max-width:900px){.fl-veil{background:linear-gradient(180deg,rgba(247,240,226,.1) 0%,rgba(247,240,226,.2) 40%,rgba(247,240,226,.86) 62%,var(--bg) 100%)}.kb{background-position:46% 30%}}
+@media(prefers-reduced-motion:reduce){.kb,.fl-rays i,.fl-haze{animation:none}}
 /* live chat bubble: Messenger + Viber */
 .chatw{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .chatb{display:flex;align-items:center;gap:10px;padding:13px 20px 13px 16px;border:0;border-radius:999px;background:linear-gradient(180deg,#ecd49f,var(--fill));color:#2e2015;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgba(120,84,40,.3);transition:transform .25s,box-shadow .25s}
@@ -380,28 +410,13 @@ footer a{color:#e2c482}
 
 <div id="v-home">
 <section class="hero" id="top">
-  <svg class="scene" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <radialGradient id="moon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".25" stop-color="#f3dca6" stop-opacity=".55"/><stop offset="1" stop-color="#f3dca6" stop-opacity="0"/></radialGradient>
-      <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d8" stop-opacity=".7"/><stop offset="1" stop-color="#f3dca6" stop-opacity="0"/></linearGradient>
-      <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b98a" stop-opacity="0"/><stop offset=".5" stop-color="#fffaf0" stop-opacity=".75"/><stop offset="1" stop-color="#d9b98a" stop-opacity="0"/></linearGradient>
-      <radialGradient id="pool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e2c482" stop-opacity=".45"/><stop offset="1" stop-color="#e2c482" stop-opacity="0"/></radialGradient>
-      <g id="pine"><path d="M0 0 L-38 70 L-16 66 L-52 130 L-22 124 L-66 200 L66 200 L22 124 L52 130 L16 66 L38 70Z"/><rect x="-6" y="198" width="12" height="40"/></g>
-      <g id="oak"><path d="M-10 260 C-8 200 -14 160 -4 120 L6 120 C14 160 10 200 12 260Z"/><circle cx="0" cy="90" r="70"/><circle cx="-60" cy="120" r="50"/><circle cx="60" cy="118" r="54"/><circle cx="-20" cy="40" r="46"/><circle cx="34" cy="50" r="42"/></g>
-    </defs>
-    <circle cx="1290" cy="120" r="230" fill="url(#moon)"/>
-    <circle cx="1290" cy="120" r="44" fill="#fbf1d2"/>
-    <g fill="url(#ray)"><path d="M1250 150 L820 820 L960 820Z"/><path d="M1285 160 L1010 820 L1140 820Z"/><path d="M1320 150 L1240 820 L1360 820Z"/></g>
-    <g fill="#cdb28a" opacity=".55"><use href="#pine" transform="translate(120 330) scale(1.1)"/><use href="#pine" transform="translate(300 360)"/><use href="#pine" transform="translate(620 340) scale(1.2)"/><use href="#pine" transform="translate(1320 330) scale(1.15)"/><use href="#pine" transform="translate(860 380) scale(.9)"/></g>
-    <rect x="0" y="470" width="1440" height="120" fill="url(#mist)"/>
-    <g fill="#b79a74" opacity=".7"><use href="#oak" transform="translate(40 420) scale(1.3)"/><use href="#pine" transform="translate(470 420) scale(1.5)"/><use href="#oak" transform="translate(1400 400) scale(1.4)"/><use href="#pine" transform="translate(1210 450) scale(1.2)"/></g>
-    <ellipse cx="1060" cy="700" rx="260" ry="60" fill="url(#pool)"/>
-    <path d="M0 720 C220 680 420 700 620 690 C800 680 960 650 1100 668 C1250 686 1360 670 1440 680 L1440 820 L0 820Z" fill="#e2cda7"/>
-    <g transform="translate(1060 672)"><ellipse cx="0" cy="10" rx="170" ry="34" fill="#b99a6c"/><ellipse cx="0" cy="0" rx="160" ry="26" fill="#d4b886"/><ellipse cx="-30" cy="-6" rx="110" ry="12" fill="#f0dcb4" opacity=".8"/></g>
-    <g fill="#a2855a"><path d="M880 690 q20 -60 36 0z"/><path d="M1220 690 q16 -48 30 0z"/><path d="M930 700 q10 -36 20 0z"/></g>
-    <g><circle cx="900" cy="688" r="5" fill="#f3dca6"/><circle cx="1240" cy="684" r="4" fill="#f3dca6"/><circle cx="1188" cy="700" r="3" fill="#e7a3c0"/><circle cx="936" cy="698" r="3" fill="#e7a3c0"/></g>
-    <path d="M0 780 C300 760 600 790 900 770 C1150 755 1300 790 1440 770 L1440 820 L0 820Z" fill="#f7f0e2"/>
-  </svg>
+  <div class="forest" aria-hidden="true">
+    <div class="fl fl-photo" data-depth="10"><div class="kb"></div></div>
+    <div class="fl fl-rays" data-depth="22"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fl fl-haze"></div>
+    <canvas class="fl fl-motes" id="motes" data-depth="34"></canvas>
+    <div class="fl fl-veil"></div>
+  </div>
   <div class="copy">
     <img src="logo_gold.png" alt="Envoûter">
     <h1>To be enchanted is to wear a spell.</h1>
@@ -822,6 +837,25 @@ window.addEventListener('hashchange',route);route();
 
 // best-time-to-wear filter
 document.getElementById('timebar').addEventListener('click',e=>{const b=e.target.closest('.tchip');if(!b)return;st.time=b.dataset.t;document.querySelectorAll('.tchip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+
+// enchanted forest: drifting pollen & fireflies + mouse parallax
+{const cv=document.getElementById('motes'),hero=document.getElementById('top');
+ if(cv){const ctx=cv.getContext('2d');let W,H,parts=[],raf,vis=true;const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
+  const mk=f=>({x:Math.random()*W,y:Math.random()*H,r:f?1.4+Math.random()*2.2:.5+Math.random()*1.3,vx:(Math.random()-.5)*.15,vy:-.05-Math.random()*.18,ph:Math.random()*6.3,sp:.6+Math.random()*1.4,f});
+  const init=()=>{size();parts=[];const n=Math.round(W*H/9000);for(let i=0;i<n;i++)parts.push(mk(Math.random()<.18))};
+  const draw=t=>{ctx.clearRect(0,0,W,H);for(const p of parts){p.x+=p.vx+Math.sin(t/2400+p.ph)*.18;p.y+=p.vy;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
+    const tw=.5+.5*Math.sin(t/1000*p.sp+p.ph),a=p.f?.25+.75*tw:.25+.35*tw,rr=p.f?p.r*5:p.r*3;
+    const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,rr);g.addColorStop(0,`rgba(255,${p.f?236:246},${p.f?170:220},${a})`);g.addColorStop(.35,`rgba(255,214,140,${a*.35})`);g.addColorStop(1,'rgba(255,214,140,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,rr,0,6.3);ctx.fill()}
+   if(vis)raf=requestAnimationFrame(draw)};
+  init();addEventListener('resize',init);
+  if(RMq){draw(0);cancelAnimationFrame(raf)}else{raf=requestAnimationFrame(draw);
+   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}}).observe(hero);
+   const layers=[...hero.querySelectorAll('.fl[data-depth]')];
+   hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+     layers.forEach(l=>{const d=+l.dataset.depth;l.style.transform=`translate(${-x*d}px,${-y*d}px)`})});
+   hero.addEventListener('mouseleave',()=>layers.forEach(l=>l.style.transform=''));}}}
 
 // totes: option dropdowns swap the photo; add to basket per option
 document.querySelectorAll('.tcard').forEach(card=>{const t=card.dataset.tote,T=TOTES[t],sel=card.querySelector('select'),img=card.querySelector('.tpic img'),lab=card.querySelector('.tsel');
