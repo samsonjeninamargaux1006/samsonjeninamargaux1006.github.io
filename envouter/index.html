@@ -374,7 +374,7 @@ footer a{color:#e2c482}
   <div class="sec-h"><h2>The apothecary</h2><p>Every bottle: 50 ml · 1.69 fl oz · extrait de parfum · natural spray. Tap any spell to read its notes.</p></div>
   <div class="bar">
     <div class="tabs" id="tabs"></div>
-    <input class="search" id="q" type="search" placeholder="Search a name or a note — rose, oud, vanilla…" aria-label="Search perfumes">
+    <input class="search" id="q" type="search" placeholder="Search by perfume name — Aventus, Santal 33, La Belle…" aria-label="Search perfumes by name">
     <select id="sort" aria-label="Sort"><option value="grove">By grove</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select>
   </div>
   <div class="chips" id="chips"></div>
@@ -538,7 +538,7 @@ const card=p=>`<article class="card g-${p.col}" style="--c:${MOOD[p.mood]}">
   <div class="buy"><span class="price">${peso(PRICE)}</span><button class="add" data-add="${p.id}">Add to basket</button></div></div></article>`;
 function render(){
   const q=st.q.trim().toLowerCase(), order={Homme:0,Femme:1,Tous:2};
-  let list=P.filter(p=>(st.col==='All'||p.col===st.col)&&(st.mood==='All'||p.mood===st.mood)&&(!q||(p.name+' '+p.notes.join(' ')+' '+p.mood).toLowerCase().includes(q)));
+  let list=P.filter(p=>(st.col==='All'||p.col===st.col)&&(st.mood==='All'||p.mood===st.mood)&&(!q||p.name.toLowerCase().includes(q)));
   if(st.sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
   else if(st.sort==='za')list.sort((a,b)=>b.name.localeCompare(a.name));
   else list.sort((a,b)=>order[a.col]-order[b.col]||a.id-b.id);
