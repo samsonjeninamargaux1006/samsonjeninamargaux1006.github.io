@@ -434,6 +434,19 @@ footer a{color:var(--gold)}
 /* opened product: no light on the label, show it clear */
 .modal .pic .inner{display:none!important}
 .modal .pic img,.modal .card:hover .pic img,.modal .pic.lit img{filter:drop-shadow(0 22px 16px rgba(70,45,20,.3))!important}
+
+/* what arrives: unboxing */
+.unbox .split2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
+.unbox figure{margin:0;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(70,45,20,.45);border:1px solid rgba(160,120,60,.25)}
+.unbox figure img{display:block;width:100%;height:auto}
+.unbox figcaption{font:italic 15px/1.4 "EB Garamond",serif;color:#8a6d45;padding:12px 18px;background:var(--panel)}
+.unbox ol{list-style:none;margin:0;padding:0;counter-reset:inc}
+.unbox li{counter-increment:inc;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid rgba(160,120,60,.22)}
+.unbox li:last-child{border-bottom:0}
+.unbox li::before{content:counter(inc,upper-roman);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);font:500 15px "EB Garamond",serif}
+.unbox li b{display:block;font:500 20px/1.25 "EB Garamond",serif;margin-bottom:3px}
+.unbox li span{font-size:15.5px;line-height:1.55;opacity:.82}
+@media(max-width:900px){.unbox .split2{grid-template-columns:minmax(0,1fr);gap:28px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f7f0e2">
@@ -521,6 +534,19 @@ footer a{color:var(--gold)}
   </div>
 </div></section>
 
+<section class="band unbox" id="unboxing"><div class="wrap">
+  <div class="sec-h"><h2>What arrives at your door</h2><p>Every Envoûter order is packed by hand, so opening it feels like part of the spell.</p></div>
+  <div class="split2">
+    <figure><img src="unboxing.webp" alt="An Envoûter order unboxed: amber bottle with gold atomizer and cap, rigid gift box with notes sticker, scent strip, and the rescue thank-you card" loading="lazy" width="1800" height="1344"><figcaption>Your box, exactly as it arrives.</figcaption></figure>
+    <ol>
+      <li><div><b>A premium rigid gift box</b><span>Sealed with a sticker on the lid that illustrates the notes of the perfume you chose, so every box is unmistakably yours.</span></div></li>
+      <li><div><b>An elegant amber glass bottle</b><span>50 ml of extrait de parfum, fitted with a pressurised atomiser for a fine, even mist.</span></div></li>
+      <li><div><b>A magnetic gold cap</b><span>Polished to a mirror shine, it closes securely with a gentle magnetic click.</span></div></li>
+      <li><div><b>A complimentary scent strip</b><span>To sample your fragrance on paper before it meets your skin.</span></div></li>
+      <li><div><b>A thank-you card from us</b><span>Tucked in a small kraft envelope, with the faces of our rescue babies on the front and a personal note from the two of us on the back.</span></div></li>
+    </ol>
+  </div>
+</div></section>
 <section class="band care" id="ritual"><div class="wrap">
   <div class="sec-h"><h2>Care &amp; ritual</h2><p>From the back of every Envoûter box — how to keep your spell potent, wear it safely, and let it bloom.</p></div>
   <div class="ritual">
