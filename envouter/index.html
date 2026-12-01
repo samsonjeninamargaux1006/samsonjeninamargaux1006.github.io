@@ -476,7 +476,7 @@ footer a{color:var(--gold)}
   <div class="copy">
     <img src="logo_black.png" alt="Envoûter">
     <h1>To be enchanted is to wear a spell.</h1>
-    <p>Ninety-eight extraits de parfum, gathered from the forest's oldest secrets and bottled by moonlight by two goddesses. Every spell, one price: <b style="color:var(--gold)">₱849</b>.</p>
+    <p>Ninety-eight extraits de parfum, gathered from the forest's oldest secrets and bottled by moonlight by two goddesses. Every spell from <b style="color:var(--gold)">₱849</b>.</p>
     <a class="cta" href="#shop">Enter the forest</a><a class="cta ghost" href="#ritual">Care &amp; ritual</a>
   </div>
   <div class="stage" id="stage"><span class="back"></span><div class="bwrap"><img class="bottle" src="hero-bottle.webp" alt="Envoûter extrait de parfum bottle and box, 50 ml"><span class="inner"></span></div></div>
@@ -583,7 +583,7 @@ footer a{color:var(--gold)}
     <div class="pillars">
       <div><h3>Two goddesses</h3><p>Envoûter is two girls in love, sharing one obsession. Every scent is smelled, debated and approved by both of us before it earns its place in the grove.</p></div>
       <div><h3>Extrait, always</h3><p>We bottle only extrait de parfum, the most concentrated form of perfume, so every spritz carries depth and a trail that lingers like a spell.</p></div>
-      <div><h3>One price, every spell</h3><p>₱849 for every 50 ml bottle, with no tiers and no guessing. Choose by heart, not by budget.</p></div>
+      <div><h3>Honest pricing</h3><p>Most of our 50 ml extraits are ₱849. A few rarer, richer blends cost a little more, priced simply by what goes into them.</p></div>
       <div><h3>Three groves</h3><p>98 scents grow in three clearings: Homme, Femme and Tous. Wander through them until you find the one that feels like yours.</p></div>
     </div>
     <blockquote class="pull">“We started Envoûter because we wanted everyone to feel what we feel when a scent stops us in our tracks: <em>enchanted</em>. Every bottle is a little love spell we cast together, and now it's yours.”<cite>— Sam &amp; Cici, the two goddesses behind Envoûter</cite></blockquote>
@@ -664,10 +664,13 @@ footer a{color:var(--gold)}
 <script>
 {
 const PRICE=849, peso=n=>'₱'+n.toLocaleString('en-PH');
+// prices from the costing sheet (column P, "w/ markup"); everything not listed is ₱849
+const PRICES={'Fève Gourmande':949,'Babycat':1099,"L'Interdit Rouge":949,'Ombre Leather 16':949,'Myself 2023':949,"Angels' Share":999,'Hacivat':1149,'God of Fire':949,'Oud Wood':949,'Erba Pura':949,'Noir Exquis':949,'Mojave Ghost':949,'Acne Studios':1549,'Roses on Ice':1099,'Matcha Soft Serve':1099,'Grand Soir':999,"L'Eau Papier":999,'Whispers in the Library':949};
+const priceOf=p=>PRICES[p.name]||PRICE;
 const TLAB={day:'☀ Day',night:'☾ Night',both:'☀☾ Day & night'};
 const TOTES={plain:{name:'Plain Canvas Tote',price:290,thumb:'totes/plain-all.jpg',img:v=>`totes/plain-${v.toLowerCase()}.jpg`},tri:{name:'Tricolor Tote',price:375,thumb:'totes/tri-both.jpg',img:v=>`totes/tri-${v.toLowerCase()}.jpg`},cap:{name:'Envoûter Wave Cap',price:695,thumb:'caps/cap-all.jpg',img:v=>`caps/cap-${v.toLowerCase()}.jpg`,kind:'cap'}};
 function itemOf(k){k=String(k);if(k.startsWith('tote:')){const[,t,v]=k.split(':'),T=TOTES[t];return{name:T.name,sub:`${v} · ${T.kind==='cap'?'five-panel cap':'canvas tote'}`,price:T.price,img:T.img(v)}}
-  const p=P[k];return{name:p.name,sub:`${p.col} · 50 ml`,price:PRICE,img:'bottle.png'}}
+  const p=P[k];return{name:p.name,sub:`${p.col} · 50 ml`,price:priceOf(p),img:'bottle.png'}}
 const MOOD={Fresh:'#b9e29a',Aquatic:'#7fc8d8',Green:'#8fc77a',Floral:'#e7a3c0',Fruity:'#f0a868',Spicy:'#e0704f',Woody:'#b88a5a',Leather:'#a06e4c',Amber:'#e6b25a',Gourmand:'#d49a6a',Oud:'#a46fb0',Musky:'#d9cfe6',Powdery:'#c9b6e0'};
 const GROVE={Homme:'The Oak Grove',Femme:'The Rose Glade',Tous:'The Moonlit Clearing'};
 const P=window.PERFUMES.map((p,i)=>({id:i,col:p[0],name:p[1],mood:p[2],notes:p[3],desc:p[4],acc:p[5]||[p[2]],frag:p[6]||[],time:p[7]||'both',dnotes:p[8]||[],nnotes:p[9]||[]}));
@@ -689,7 +692,7 @@ const card=p=>`<article class="card g-${p.col}" style="--c:${MOOD[p.mood]}">
   <button class="pic hasbg" data-bg="notes/${String(p.id).padStart(2,'0')}.jpg" data-open="${p.id}" aria-label="View ${esc(p.name)}"><span class="shadow"></span><span class="back"></span><img src="bottle.png" alt="" loading="lazy"><span class="inner"></span><span class="tag">${esc(p.name)}</span></button>
   <div class="body"><div class="meta"><i></i>${p.col} · ${p.mood}<span class="tbadge t-${p.time}" title="Best time to wear">${TLAB[p.time]}</span></div>
   <h3>${esc(p.name)} <em>genre</em></h3><p class="tease">${esc(tease(p.desc))}</p>
-  <div class="buy"><span class="price">${peso(PRICE)}</span><button class="add" data-add="${p.id}">Add to basket</button></div></div></article>`;
+  <div class="buy"><span class="price">${peso(priceOf(p))}</span><button class="add" data-add="${p.id}">Add to basket</button></div></div></article>`;
 function render(){
   const q=st.q.trim().toLowerCase(), order={Homme:0,Femme:1,Tous:2};
   let list=P.filter(p=>(st.col==='All'||p.col===st.col)&&(st.mood==='All'||p.acc.includes(st.mood))&&(!q||p.name.toLowerCase().includes(q))&&(st.time==='All'||p.time===st.time||p.time==='both'));
@@ -870,7 +873,7 @@ function openP(id){const p=P[id];let q=1;
   ${whenWear(p)}
   ${accBars(p)}
   <p class="spec">Extrait de parfum · Natural spray · 50 ml / 1.69 fl oz</p>
-  <div class="buy"><span class="price" style="font-size:30px">${peso(PRICE)}</span>
+  <div class="buy"><span class="price" style="font-size:30px">${peso(priceOf(p))}</span>
   <span class="qty"><button id="qd" aria-label="Less">−</button><output id="qv">1</output><button id="qi" aria-label="More">+</button></span></div>
   <button class="cta" id="madd" style="justify-content:center">Add to basket</button></div>`;
   veil.classList.add('on');modal.classList.add('on');
@@ -892,7 +895,7 @@ const FAQ=[
   ['Are Homme and Femme scents only for men or women?','Not at all. The groves simply help you browse — wear whatever enchants you. The Tous collection is made for everyone.'],
   ['Is it safe for sensitive skin?','Don’t apply on broken, inflamed or sensitive skin, and stop using it if irritation occurs. If you’re unsure, test a small spray on your inner arm first. See the full safety notes under Care & ritual.']]],
  ['Orders & payment',[
-  ['How much is each perfume?','Every Envoûter perfume is ₱849 for 50 ml.'],
+  ['How much is each perfume?','Most Envoûter perfumes are ₱849 for 50 ml. A few rarer, richer blends are priced between ₱949 and ₱1,549, depending on the oils used. Every price is shown on the product itself.'],
   ['What payment methods do you accept?','GCash, Maya, and bank transfer (BDO, BPI, UnionBank, Metrobank and Security Bank).'],
   ['Do you offer cash on delivery (COD)?','No. We follow a payment-first policy: every order is paid in full before it ships, and that includes the GoGo Xpress shipping fee. Each perfume is prepared especially for your order, so paying first lets us reserve your scents and send them out right away. It also keeps our prices at ₱849 for everyone.'],
   ['How do I know my payment went through?','After paying, upload your payment screenshot at checkout. We verify payments and send a confirmation to your email with your order number.'],
