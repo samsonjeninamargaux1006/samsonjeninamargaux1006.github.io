@@ -447,6 +447,9 @@ footer a{color:var(--gold)}
 .unbox li b{display:block;font:500 20px/1.25 "EB Garamond",serif;margin-bottom:3px}
 .unbox li span{font-size:15.5px;line-height:1.55;opacity:.82}
 @media(max-width:900px){.unbox .split2{grid-template-columns:minmax(0,1fr);gap:28px}}
+
+/* perfume cards: plain off-white picture background */
+.card[class*=g-] .pic{background:#faf6ee}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f7f0e2">
@@ -688,7 +691,7 @@ $('#tabs').innerHTML=['All','Homme','Femme','Tous'].map(c=>`<button class="tab" 
 $('#chips').innerHTML=['All',...Object.keys(MOOD)].map(m=>`<button class="chip" data-m="${m}" aria-pressed="${m==='All'}" style="--c:${MOOD[m]||'#e2c482'}">${m==='All'?'Every mood':'<i></i>'+m}</button>`).join('');
 const tease=d=>d.split('. ')[0]+'.';
 const card=p=>`<article class="card g-${p.col}" style="--c:${MOOD[p.mood]}">
-  <button class="pic hasbg" data-bg="notes/${String(p.id).padStart(2,'0')}.jpg" data-open="${p.id}" aria-label="View ${esc(p.name)}"><span class="shadow"></span><span class="back"></span><img src="bottle.png" alt="" loading="lazy"><span class="inner"></span><span class="tag">${esc(p.name)}</span></button>
+  <button class="pic" data-open="${p.id}" aria-label="View ${esc(p.name)}"><span class="shadow"></span><span class="back"></span><img src="bottle.png" alt="" loading="lazy"><span class="inner"></span><span class="tag">${esc(p.name)}</span></button>
   <div class="body"><div class="meta"><i></i>${p.col} · ${p.mood}<span class="tbadge t-${p.time}" title="Best time to wear">${TLAB[p.time]}</span></div>
   <h3>${esc(p.name)} <em>genre</em></h3><p class="tease">${esc(tease(p.desc))}</p>
   <div class="buy"><span class="price">${peso(priceOf(p))}</span><button class="add" data-add="${p.id}">Add to basket</button></div></div></article>`;
